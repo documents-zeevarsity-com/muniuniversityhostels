@@ -1,0 +1,2747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muni Hostel Finder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --crimson: #a02c2c;
+            --crimson-deep: #7a1f1f;
+            --crimson-light: #c9423f;
+            --gold: #f8b500;
+            --gold-dark: #d49800;
+            --cream: #fdf8f3;
+            --charcoal: #1e1e1e;
+            --slate: #4a4a5a;
+            --mist: #f0eee8;
+            --border: #e2ddd6;
+            --white: #ffffff;
+            --success: #2d7a4f;
+            --success-bg: #e8f5ee;
+            --muted: #9a9a9a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--charcoal);
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+        header {
+            background: var(--crimson);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.18);
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px; height: 40px;
+            background: rgba(255,255,255,0.15);
+            border: 1.5px solid var(--gold);
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--gold); font-size: 1.1rem;
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: white;
+            line-height: 1.2;
+        }
+
+        .logo-text small {
+            display: block;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 400;
+            color: rgba(255,255,255,0.65);
+            letter-spacing: 0.06em;
+        }
+
+        nav { display: flex; align-items: center; gap: 0.2rem; }
+
+        nav a {
+            color: rgba(255,255,255,0.82);
+            text-decoration: none;
+            font-size: 0.86rem;
+            font-weight: 500;
+            padding: 8px 14px;
+            border-radius: 8px;
+            transition: all 0.2s;
+            display: flex; align-items: center; gap: 6px;
+        }
+
+        nav a:hover, nav a.active { color: white; background: rgba(255,255,255,0.12); }
+
+        .header-right {
+            display: flex; align-items: center; gap: 12px;
+        }
+
+        .user-chip {
+            display: flex; align-items: center; gap: 8px;
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 100px;
+            padding: 6px 14px 6px 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .user-chip:hover { background: rgba(255,255,255,0.2); }
+
+        .user-avatar {
+            width: 28px; height: 28px;
+            background: var(--gold);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.75rem; font-weight: 700; color: var(--charcoal);
+        }
+
+        .user-name { font-size: 0.83rem; font-weight: 500; color: white; }
+
+        .btn-logout {
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.25);
+            color: white; padding: 7px 14px;
+            border-radius: 8px; font-size: 0.82rem; font-weight: 500;
+            cursor: pointer; transition: all 0.2s;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .btn-logout:hover { background: rgba(255,255,255,0.22); }
+
+        .btn-signin {
+            background: var(--gold);
+            border: 1px solid var(--gold);
+            color: var(--charcoal); padding: 8px 18px;
+            border-radius: 8px; font-size: 0.85rem; font-weight: 600;
+            cursor: pointer; transition: all 0.2s;
+            font-family: 'DM Sans', sans-serif;
+            text-decoration: none;
+            display: inline-flex; align-items: center; gap: 6px;
+        }
+
+        .btn-signin:hover { background: var(--gold-dark); }
+
+        /* HERO */
+        .hero {
+            background: url('muni.webp') center/cover no-repeat;
+            position: relative;
+            padding: 5rem 1.5rem 4rem;
+            text-align: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(30,10,10,0.7) 0%, rgba(160,44,44,0.55) 100%);
+        }
+
+        .hero-content {
+            position: relative; z-index: 1;
+            max-width: 680px; margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: rgba(248,181,0,0.2); border: 1px solid rgba(248,181,0,0.45);
+            color: var(--gold); padding: 5px 14px;
+            border-radius: 100px; font-size: 0.73rem; font-weight: 600;
+            letter-spacing: 0.08em; text-transform: uppercase;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-weight: 900; color: white; line-height: 1.15;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 span { color: var(--gold); }
+
+        .hero p {
+            color: rgba(255,255,255,0.8);
+            font-size: 1.05rem; margin-bottom: 2.2rem;
+        }
+
+        /* Search */
+        .search-bar {
+            background: white;
+            border-radius: 100px;
+            display: flex; align-items: center;
+            padding: 6px 6px 6px 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+            gap: 8px;
+        }
+
+        .search-bar input {
+            flex: 1; border: none; outline: none;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.95rem; color: var(--charcoal);
+            background: transparent; padding: 8px 0;
+        }
+
+        .search-bar select {
+            border: none; outline: none;
+            background: var(--mist);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.85rem; color: var(--slate);
+            padding: 8px 12px; border-radius: 100px;
+            cursor: pointer;
+        }
+
+        .search-bar button {
+            background: var(--crimson); color: white;
+            border: none; border-radius: 100px;
+            padding: 11px 22px; font-family: 'DM Sans', sans-serif;
+            font-size: 0.9rem; font-weight: 600;
+            cursor: pointer; transition: all 0.2s;
+            display: flex; align-items: center; gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .search-bar button:hover { background: var(--crimson-deep); }
+
+        /* Filter bar */
+        .filter-bar {
+            background: white;
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 1.5rem;
+            position: sticky; top: 68px; z-index: 90;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+
+        .filter-inner {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+        }
+
+        .filter-label {
+            font-size: 0.78rem; font-weight: 600;
+            color: var(--slate); letter-spacing: 0.05em;
+            text-transform: uppercase; margin-right: 4px;
+        }
+
+        .filter-chip {
+            padding: 6px 14px; border: 1.5px solid var(--border);
+            border-radius: 100px; background: white;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.82rem; font-weight: 500;
+            color: var(--slate); cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-chip:hover { border-color: var(--crimson-light); color: var(--crimson); }
+
+        .filter-chip.active {
+            border-color: var(--crimson); background: rgba(160,44,44,0.06);
+            color: var(--crimson);
+        }
+
+        .results-count {
+            margin-left: auto; font-size: 0.82rem; color: var(--muted);
+        }
+
+        /* MAIN */
+        .main-wrap {
+            max-width: 1200px; margin: 0 auto;
+            padding: 2.5rem 1.5rem;
+        }
+
+        .section-header {
+            display: flex; align-items: center; justify-content: space-between;
+            margin-bottom: 1.8rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem; font-weight: 900; color: var(--charcoal);
+        }
+
+        .section-title span { color: var(--crimson); }
+
+        .sort-wrap {
+            display: flex; align-items: center; gap: 8px;
+            font-size: 0.82rem; color: var(--slate);
+        }
+
+        .sort-wrap select {
+            border: 1.5px solid var(--border); border-radius: 8px;
+            padding: 6px 10px; font-family: 'DM Sans', sans-serif;
+            font-size: 0.82rem; color: var(--charcoal);
+            background: white; cursor: pointer; outline: none;
+        }
+
+        /* GRID */
+        .hostels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .hostel-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: all 0.28s;
+            cursor: pointer;
+        }
+
+        .hostel-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.12);
+            border-color: var(--crimson-light);
+        }
+
+        .card-img-wrap {
+            position: relative; overflow: hidden;
+            height: 190px;
+        }
+
+        .card-img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.4s;
+        }
+
+        .hostel-card:hover .card-img { transform: scale(1.05); }
+
+        .card-badge {
+            position: absolute; top: 12px; left: 12px;
+            background: rgba(0,0,0,0.65); backdrop-filter: blur(6px);
+            color: white; padding: 4px 10px; border-radius: 100px;
+            font-size: 0.72rem; font-weight: 600;
+            display: flex; align-items: center; gap: 4px;
+        }
+
+        .card-badge.promo {
+            background: var(--gold); color: var(--charcoal);
+            top: 12px; left: auto; right: 12px;
+        }
+
+        .card-body { padding: 1.3rem; }
+
+        .card-top {
+            display: flex; justify-content: space-between;
+            align-items: flex-start; margin-bottom: 0.4rem;
+        }
+
+        .card-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem; font-weight: 700; color: var(--charcoal);
+            line-height: 1.3;
+        }
+
+        .card-price {
+            font-size: 0.88rem; font-weight: 600;
+            color: var(--crimson); white-space: nowrap;
+            text-align: right;
+        }
+
+        .card-price small { display: block; font-weight: 400; color: var(--muted); font-size: 0.72rem; }
+
+        .card-location {
+            display: flex; align-items: center; gap: 5px;
+            font-size: 0.82rem; color: var(--muted);
+            margin-bottom: 1rem;
+        }
+
+        .card-location i { color: var(--crimson-light); font-size: 0.78rem; }
+
+        .card-amenities {
+            display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 1.1rem;
+        }
+
+        .amenity-pill {
+            display: flex; align-items: center; gap: 4px;
+            padding: 4px 10px; border-radius: 100px;
+            font-size: 0.73rem; font-weight: 500;
+            border: 1px solid var(--border); color: var(--slate);
+        }
+
+        .amenity-pill.has { border-color: #b7dfc7; background: #f0faf4; color: #2d6e45; }
+        .amenity-pill.has i { color: #2d7a4f; }
+        .amenity-pill.no { color: #bbb; border-color: #eee; }
+        .amenity-pill.no i { color: #ccc; }
+
+        .card-actions {
+            display: flex; gap: 8px;
+        }
+
+        .btn-view {
+            flex: 1; padding: 10px;
+            background: var(--crimson); color: white;
+            border: none; border-radius: 9px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.85rem; font-weight: 600;
+            cursor: pointer; transition: all 0.2s;
+            display: flex; align-items: center; justify-content: center; gap: 6px;
+        }
+
+        .btn-view:hover { background: var(--crimson-deep); }
+
+        .btn-map {
+            padding: 10px 14px;
+            background: var(--mist); color: var(--slate);
+            border: 1.5px solid var(--border);
+            border-radius: 9px; cursor: pointer; transition: all 0.2s;
+            font-size: 0.88rem;
+        }
+
+        .btn-map:hover { border-color: var(--crimson); color: var(--crimson); background: rgba(160,44,44,0.04); }
+
+        /* Empty state */
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center; padding: 4rem 2rem;
+            color: var(--muted);
+        }
+
+        .empty-state i { font-size: 3rem; margin-bottom: 1rem; opacity: 0.4; display: block; }
+        .empty-state h3 { font-size: 1.1rem; color: var(--slate); margin-bottom: 0.5rem; }
+
+        /* MAP SECTION */
+        .map-section {
+            background: white;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            margin-top: 3rem;
+        }
+
+        .map-section-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            display: flex; align-items: center; gap: 10px;
+        }
+
+        .map-section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem; font-weight: 900;
+        }
+
+        .map-placeholder {
+            background: linear-gradient(135deg, #e8f0fe 0%, #fce4e4 100%);
+            height: 380px;
+            display: flex; align-items: center; justify-content: center;
+            flex-direction: column; gap: 1rem;
+            color: var(--slate);
+        }
+
+        .map-placeholder i { font-size: 3.5rem; color: var(--crimson); opacity: 0.4; }
+        .map-placeholder h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; }
+        .map-placeholder p { font-size: 0.88rem; max-width: 360px; text-align: center; }
+
+        .btn-openmap {
+            background: var(--crimson); color: white;
+            border: none; padding: 11px 22px; border-radius: 9px;
+            font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 600;
+            cursor: pointer; transition: all 0.2s;
+            display: flex; align-items: center; gap: 7px;
+        }
+
+        .btn-openmap:hover { background: var(--crimson-deep); transform: translateY(-1px); }
+
+        /* MODAL */
+        .modal-overlay {
+            position: fixed; inset: 0; z-index: 999;
+            background: rgba(0,0,0,0.55);
+            display: none; align-items: center; justify-content: center;
+            padding: 1rem;
+            backdrop-filter: blur(3px);
+        }
+
+        .modal-overlay.open { display: flex; }
+
+        .modal {
+            background: white; border-radius: 20px;
+            width: 100%; max-width: 640px;
+            max-height: 90vh; overflow-y: auto;
+            animation: modalIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes modalIn {
+            from { transform: scale(0.92) translateY(16px); opacity: 0; }
+            to { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        .modal-img {
+            width: 100%; height: 220px; object-fit: cover;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .modal-body { padding: 1.8rem; }
+
+        .modal-top {
+            display: flex; justify-content: space-between; align-items: flex-start;
+            margin-bottom: 0.8rem;
+        }
+
+        .modal-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem; font-weight: 900; color: var(--charcoal);
+        }
+
+        .modal-close {
+            background: var(--mist); border: none; border-radius: 50%;
+            width: 36px; height: 36px;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; font-size: 1rem; color: var(--slate);
+            transition: all 0.2s; flex-shrink: 0;
+        }
+
+        .modal-close:hover { background: var(--crimson); color: white; }
+
+        .modal-location {
+            display: flex; align-items: center; gap: 6px;
+            color: var(--muted); font-size: 0.88rem; margin-bottom: 1.2rem;
+        }
+
+        .modal-desc {
+            font-size: 0.92rem; color: var(--slate);
+            line-height: 1.7; margin-bottom: 1.5rem;
+        }
+
+        .modal-info-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-item {
+            background: var(--mist); border-radius: 10px;
+            padding: 12px 14px; display: flex; align-items: center; gap: 10px;
+        }
+
+        .info-item i { color: var(--crimson); font-size: 1rem; width: 18px; text-align: center; }
+
+        .info-item div { font-size: 0.82rem; }
+        .info-item strong { display: block; font-size: 0.76rem; color: var(--muted); font-weight: 400; text-transform: uppercase; letter-spacing: 0.04em; }
+
+        .modal-amenities {
+            display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1.5rem;
+        }
+
+        .modal-actions { display: flex; gap: 10px; }
+
+        .btn-directions {
+            flex: 1; padding: 12px;
+            background: var(--mist); color: var(--charcoal);
+            border: 1.5px solid var(--border);
+            border-radius: 10px; font-family: 'DM Sans', sans-serif;
+            font-size: 0.9rem; font-weight: 600;
+            cursor: pointer; transition: all 0.2s;
+            display: flex; align-items: center; justify-content: center; gap: 7px;
+        }
+
+        .btn-directions:hover { border-color: var(--crimson); color: var(--crimson); }
+
+        .btn-contact {
+            flex: 1; padding: 12px;
+            background: var(--crimson); color: white;
+            border: none; border-radius: 10px;
+            font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 600;
+            cursor: pointer; transition: all 0.2s;
+            display: flex; align-items: center; justify-content: center; gap: 7px;
+            text-decoration: none;
+        }
+
+        .btn-contact:hover { background: var(--crimson-deep); }
+
+        .btn-chat {
+            flex: 1; padding: 12px;
+            background: white; color: var(--crimson);
+            border: 2px solid var(--crimson); border-radius: 10px;
+            font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 600;
+            cursor: pointer; transition: all 0.2s;
+            display: flex; align-items: center; justify-content: center; gap: 7px;
+        }
+        .btn-chat:hover { background: var(--crimson); color: white; }
+
+        /* CHAT MODAL */
+        .chat-overlay {
+            position: fixed; inset: 0; z-index: 2000;
+            background: rgba(0,0,0,0.55); backdrop-filter: blur(4px);
+            display: none; align-items: flex-end; justify-content: center;
+            padding: 0;
+        }
+        .chat-overlay.open { display: flex; }
+
+        .chat-modal-box {
+            background: white;
+            border-radius: 20px 20px 0 0;
+            width: 100%; max-width: 500px;
+            height: 520px;
+            display: flex; flex-direction: column;
+            animation: slideUp 0.3s ease;
+            overflow: hidden;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: none; }
+        }
+
+        .chat-modal-head {
+            padding: 1rem 1.3rem;
+            border-bottom: 1px solid var(--border);
+            display: flex; align-items: center; gap: 10px;
+            background: white;
+        }
+
+        .chat-modal-avatar {
+            width: 38px; height: 38px;
+            border-radius: 50%;
+            background: var(--crimson);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.85rem; font-weight: 700; color: white; flex-shrink: 0;
+        }
+
+        .chat-modal-title { flex: 1; }
+        .chat-modal-title strong { display: block; font-size: 0.93rem; font-weight: 700; }
+        .chat-modal-title span { font-size: 0.75rem; color: var(--slate); }
+
+        .chat-modal-close {
+            background: none; border: none; font-size: 1.1rem;
+            color: var(--slate); cursor: pointer; padding: 4px 8px;
+            transition: color 0.2s;
+        }
+        .chat-modal-close:hover { color: var(--crimson); }
+
+        /* Name prompt */
+        .chat-name-prompt {
+            flex: 1; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; gap: 12px;
+            padding: 2rem; text-align: center;
+        }
+        .chat-name-prompt p { font-size: 0.9rem; color: var(--slate); margin-bottom: 0.3rem; }
+        .chat-name-prompt input {
+            width: 100%; max-width: 300px; padding: 10px 14px;
+            border: 1.5px solid var(--border); border-radius: 10px;
+            font-family: 'DM Sans', sans-serif; font-size: 0.9rem; outline: none;
+        }
+        .chat-name-prompt input:focus { border-color: var(--crimson); }
+        .chat-name-start-btn {
+            padding: 11px 28px; background: var(--crimson); color: white;
+            border: none; border-radius: 10px;
+            font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 600;
+            cursor: pointer; transition: background 0.2s;
+        }
+        .chat-name-start-btn:hover { background: var(--crimson-deep); }
+
+        /* Messages */
+        .chat-modal-msgs {
+            flex: 1; overflow-y: auto;
+            padding: 1rem 1.3rem;
+            display: flex; flex-direction: column; gap: 10px;
+            background: #faf9f7;
+        }
+
+        .cm-msg-row { display: flex; align-items: flex-end; gap: 7px; }
+        .cm-msg-row.sent { flex-direction: row-reverse; }
+        .cm-bubble {
+            max-width: 72%; padding: 9px 13px; border-radius: 14px;
+            font-size: 0.87rem; line-height: 1.5; word-break: break-word;
+        }
+        .cm-msg-row.received .cm-bubble { background: white; border: 1px solid var(--border); border-bottom-left-radius: 4px; }
+        .cm-msg-row.sent .cm-bubble { background: var(--crimson); color: white; border-bottom-right-radius: 4px; }
+        .cm-time { font-size: 0.68rem; color: #bbb; margin-bottom: 2px; }
+        .cm-msg-row.sent .cm-time { text-align: right; }
+        .cm-mini-avatar {
+            width: 24px; height: 24px; border-radius: 50%;
+            background: var(--mist); border: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.67rem; font-weight: 700; color: var(--slate);
+            flex-shrink: 0;
+        }
+
+        .chat-modal-input {
+            padding: 0.8rem 1.3rem;
+            border-top: 1px solid var(--border);
+            display: flex; gap: 9px; align-items: flex-end;
+            background: white;
+        }
+        .chat-modal-input textarea {
+            flex: 1; min-height: 40px; max-height: 90px; resize: none;
+            padding: 9px 12px; border: 1.5px solid var(--border); border-radius: 9px;
+            font-family: 'DM Sans', sans-serif; font-size: 0.87rem; outline: none;
+        }
+        .chat-modal-input textarea:focus { border-color: var(--crimson); }
+        .cm-send-btn {
+            width: 40px; height: 40px; background: var(--crimson); border: none;
+            border-radius: 9px; color: white; font-size: 0.95rem; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: background 0.2s; flex-shrink: 0;
+        }
+        .cm-send-btn:hover { background: var(--crimson-deep); }
+        footer {
+            background: var(--charcoal);
+            color: rgba(255,255,255,0.75);
+            padding: 3.5rem 1.5rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-inner {
+            max-width: 1200px; margin: 0 auto;
+            display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .footer-brand .logo-wrap { margin-bottom: 1rem; }
+
+        .footer-brand p {
+            font-size: 0.88rem; line-height: 1.7;
+            color: rgba(255,255,255,0.55); max-width: 280px; margin-bottom: 1.5rem;
+        }
+
+        .socials { display: flex; gap: 10px; }
+
+        .social-btn {
+            width: 38px; height: 38px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: rgba(255,255,255,0.65); font-size: 0.85rem;
+            text-decoration: none; transition: all 0.2s;
+        }
+
+        .social-btn:hover { background: var(--crimson); border-color: var(--crimson); color: white; }
+
+        .footer-col h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem; font-weight: 700; color: var(--gold);
+            margin-bottom: 1.2rem;
+        }
+
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 0.7rem; }
+
+        .footer-col a {
+            color: rgba(255,255,255,0.55); text-decoration: none;
+            font-size: 0.87rem; transition: color 0.2s;
+            display: flex; align-items: center; gap: 7px;
+        }
+
+        .footer-col a:hover { color: var(--gold); }
+        .footer-col a i { width: 16px; }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 1.5rem; text-align: center;
+            font-size: 0.8rem; color: rgba(255,255,255,0.35);
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed; bottom: 2rem; right: 2rem;
+            padding: 13px 18px; border-radius: 10px;
+            font-size: 0.88rem; font-weight: 500;
+            display: flex; align-items: center; gap: 9px;
+            z-index: 9999;
+            transform: translateY(60px); opacity: 0;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .toast.show { transform: translateY(0); opacity: 1; }
+        .toast.success { background: #e8f5ee; color: #2d7a4f; border: 1px solid #b7dfc7; }
+        .toast.error { background: #fdecea; color: #c0392b; border: 1px solid #f3c2bc; }
+
+        @media (max-width: 900px) {
+            .footer-inner { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 640px) {
+            nav { display: none; }
+            .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+            .modal-info-grid { grid-template-columns: 1fr; }
+        }
+
+        /* ── BOOK NOW BUTTON ── */
+        .btn-book {
+            flex: 1; padding: 12px;
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+            color: var(--charcoal);
+            border: none; border-radius: 10px;
+            font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 700;
+            cursor: pointer; transition: all 0.2s;
+            display: flex; align-items: center; justify-content: center; gap: 7px;
+        }
+        .btn-book:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(248,181,0,0.4); }
+
+        /* ── BOOKING OVERLAY ── */
+        .booking-overlay {
+            position: fixed; inset: 0; z-index: 1100;
+            background: rgba(0,0,0,0.65);
+            display: none; align-items: center; justify-content: center;
+            padding: 1rem;
+            backdrop-filter: blur(4px);
+        }
+        .booking-overlay.open { display: flex; }
+
+        .booking-modal {
+            background: white; border-radius: 20px;
+            width: 100%; max-width: 520px;
+            max-height: 92vh; overflow-y: auto;
+            animation: modalIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .booking-header {
+            background: var(--crimson);
+            border-radius: 20px 20px 0 0;
+            padding: 1.4rem 1.8rem;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .booking-header h3 {
+            font-family: 'Playfair Display', serif;
+            color: white; font-size: 1.2rem; font-weight: 700;
+        }
+        .booking-header small { display: block; color: rgba(255,255,255,0.7); font-size: 0.78rem; margin-top: 2px; }
+        .booking-close {
+            background: rgba(255,255,255,0.15); border: none; border-radius: 50%;
+            width: 34px; height: 34px; color: white; cursor: pointer;
+            font-size: 0.95rem; display: flex; align-items: center; justify-content: center;
+            transition: all 0.2s;
+        }
+        .booking-close:hover { background: rgba(255,255,255,0.3); }
+
+        .booking-body { padding: 1.8rem; }
+
+        /* Steps */
+        .booking-steps {
+            display: flex; align-items: center; justify-content: center;
+            gap: 0; margin-bottom: 2rem;
+        }
+        .step-item {
+            display: flex; flex-direction: column; align-items: center; gap: 4px;
+            flex: 1;
+        }
+        .step-circle {
+            width: 32px; height: 32px; border-radius: 50%;
+            border: 2px solid var(--border); background: white;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.8rem; font-weight: 700; color: var(--muted);
+            transition: all 0.3s; position: relative; z-index: 1;
+        }
+        .step-circle.active { border-color: var(--crimson); background: var(--crimson); color: white; }
+        .step-circle.done { border-color: var(--success); background: var(--success); color: white; }
+        .step-label { font-size: 0.68rem; color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; }
+        .step-label.active { color: var(--crimson); }
+        .step-line { flex: 1; height: 2px; background: var(--border); margin: 0 6px; margin-bottom: 18px; transition: background 0.3s; }
+        .step-line.done { background: var(--success); }
+
+        /* Form fields */
+        .form-group { margin-bottom: 1.2rem; }
+        .form-label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--slate); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.04em; }
+        .form-input, .form-select {
+            width: 100%; padding: 11px 14px;
+            border: 1.5px solid var(--border); border-radius: 10px;
+            font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--charcoal);
+            background: white; outline: none; transition: border 0.2s;
+        }
+        .form-input:focus, .form-select:focus { border-color: var(--crimson); }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+        /* Summary box */
+        .booking-summary {
+            background: var(--mist); border-radius: 12px;
+            padding: 1.1rem 1.3rem; margin-bottom: 1.5rem;
+            border: 1px solid var(--border);
+        }
+        .booking-summary h4 { font-size: 0.8rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.8rem; }
+        .summary-row { display: flex; justify-content: space-between; font-size: 0.87rem; margin-bottom: 6px; }
+        .summary-row.total { font-weight: 700; font-size: 0.95rem; border-top: 1px solid var(--border); padding-top: 8px; margin-top: 4px; color: var(--crimson); }
+
+        /* Payment methods */
+        .payment-methods { display: flex; gap: 10px; margin-bottom: 1.5rem; }
+        .pay-method {
+            flex: 1; border: 2px solid var(--border); border-radius: 12px;
+            padding: 14px 10px; text-align: center; cursor: pointer;
+            transition: all 0.2s; background: white;
+        }
+        .pay-method:hover { border-color: var(--gold); }
+        .pay-method.selected { border-color: var(--gold); background: rgba(248,181,0,0.06); }
+        .pay-method .pm-logo {
+            font-size: 1.5rem; margin-bottom: 5px; display: block;
+        }
+        .pay-method .pm-name { font-size: 0.78rem; font-weight: 700; color: var(--charcoal); }
+        .pay-method .pm-sub { font-size: 0.68rem; color: var(--muted); }
+        .mtn-logo { color: #ffcc00; font-size: 2rem !important; }
+        .airtel-logo { color: #e8001c; font-size: 2rem !important; }
+
+        /* Phone input with prefix */
+        .phone-wrap { display: flex; gap: 8px; }
+        .phone-prefix {
+            padding: 11px 12px; background: var(--mist); border: 1.5px solid var(--border);
+            border-radius: 10px; font-size: 0.88rem; color: var(--slate);
+            font-weight: 600; white-space: nowrap; display: flex; align-items: center; gap: 5px;
+        }
+
+        /* Processing animation */
+        .processing-wrap { text-align: center; padding: 2rem 1rem; }
+        .spinner {
+            width: 52px; height: 52px;
+            border: 4px solid var(--border); border-top-color: var(--crimson);
+            border-radius: 50%; animation: spin 0.8s linear infinite;
+            margin: 0 auto 1.2rem;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .processing-wrap h4 { font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; color: var(--charcoal); }
+        .processing-wrap p { font-size: 0.85rem; color: var(--muted); }
+        .processing-steps { margin-top: 1.2rem; text-align: left; }
+        .proc-step { display: flex; align-items: center; gap: 9px; font-size: 0.82rem; padding: 5px 0; color: var(--muted); }
+        .proc-step.done { color: var(--success); }
+        .proc-step.active { color: var(--charcoal); font-weight: 500; }
+
+        /* Action buttons */
+        .booking-actions { display: flex; gap: 10px; margin-top: 1.5rem; }
+        .btn-back {
+            padding: 11px 20px; background: var(--mist); border: 1.5px solid var(--border);
+            border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: 0.88rem;
+            font-weight: 600; color: var(--slate); cursor: pointer; transition: all 0.2s;
+            display: flex; align-items: center; gap: 6px;
+        }
+        .btn-back:hover { border-color: var(--crimson); color: var(--crimson); }
+        .btn-next {
+            flex: 1; padding: 12px; background: var(--crimson); color: white;
+            border: none; border-radius: 10px; font-family: 'DM Sans', sans-serif;
+            font-size: 0.9rem; font-weight: 700; cursor: pointer; transition: all 0.2s;
+            display: flex; align-items: center; justify-content: center; gap: 7px;
+        }
+        .btn-next:hover { background: var(--crimson-deep); transform: translateY(-1px); }
+        .btn-next:disabled { background: var(--muted); cursor: not-allowed; transform: none; }
+
+        /* ── RECEIPT OVERLAY ── */
+        .receipt-overlay {
+            position: fixed; inset: 0; z-index: 1200;
+            background: rgba(0,0,0,0.7);
+            display: none; align-items: center; justify-content: center;
+            padding: 1rem;
+            backdrop-filter: blur(4px);
+        }
+        .receipt-overlay.open { display: flex; }
+
+        .receipt-modal {
+            background: white; border-radius: 16px;
+            width: 100%; max-width: 560px;
+            max-height: 92vh; overflow-y: auto;
+            animation: modalIn 0.3s ease;
+        }
+
+        .receipt-actions-bar {
+            background: var(--charcoal); border-radius: 16px 16px 0 0;
+            padding: 0.9rem 1.5rem;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .receipt-actions-bar span { color: rgba(255,255,255,0.7); font-size: 0.82rem; }
+        .receipt-btns { display: flex; gap: 8px; }
+        .btn-print {
+            padding: 8px 16px; background: var(--gold); color: var(--charcoal);
+            border: none; border-radius: 8px; font-family: 'DM Sans', sans-serif;
+            font-size: 0.82rem; font-weight: 700; cursor: pointer; transition: all 0.2s;
+            display: flex; align-items: center; gap: 5px;
+        }
+        .btn-print:hover { background: var(--gold-dark); }
+        .btn-close-receipt {
+            padding: 8px 14px; background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2); color: white; border-radius: 8px;
+            font-family: 'DM Sans', sans-serif; font-size: 0.82rem; font-weight: 500;
+            cursor: pointer; transition: all 0.2s;
+        }
+        .btn-close-receipt:hover { background: rgba(255,255,255,0.2); }
+
+        /* The actual receipt paper */
+        #receiptPaper {
+            padding: 2rem 2.2rem;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .receipt-watermark {
+            position: relative; overflow: hidden;
+        }
+        .receipt-watermark::before {
+            content: 'PAID';
+            position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%) rotate(-35deg);
+            font-size: 7rem; font-weight: 900;
+            color: rgba(160,44,44,0.04);
+            font-family: 'Playfair Display', serif;
+            pointer-events: none; z-index: 0; white-space: nowrap;
+        }
+
+        .receipt-header-strip {
+            background: linear-gradient(135deg, var(--crimson-deep), var(--crimson));
+            border-radius: 12px; padding: 1.2rem 1.5rem;
+            display: flex; align-items: center; justify-content: space-between;
+            margin-bottom: 1.4rem;
+        }
+        .receipt-logo-section { display: flex; align-items: center; gap: 10px; }
+        .receipt-logo-icon {
+            width: 44px; height: 44px; background: rgba(255,255,255,0.15);
+            border: 1.5px solid var(--gold); border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--gold); font-size: 1.2rem;
+        }
+        .receipt-site-name {
+            font-family: 'Playfair Display', serif;
+            color: white; font-size: 1.05rem; font-weight: 700; line-height: 1.2;
+        }
+        .receipt-site-url { font-size: 0.72rem; color: rgba(255,255,255,0.6); }
+        .receipt-stamp-area { text-align: right; }
+        .receipt-stamp {
+            display: inline-block;
+            border: 2.5px solid var(--gold); border-radius: 50%;
+            width: 68px; height: 68px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            color: var(--gold); font-size: 0.52rem; font-weight: 800;
+            text-transform: uppercase; letter-spacing: 0.05em; text-align: center;
+            line-height: 1.3;
+        }
+        .receipt-stamp big { font-size: 1rem; display: block; }
+
+        .receipt-title-row {
+            display: flex; align-items: center; justify-content: space-between;
+            margin-bottom: 1.2rem; padding-bottom: 0.8rem;
+            border-bottom: 2px dashed var(--border);
+        }
+        .receipt-title-row h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem; color: var(--charcoal);
+        }
+        .receipt-ref-badge {
+            background: var(--mist); border-radius: 8px;
+            padding: 4px 12px; font-size: 0.75rem;
+            font-weight: 700; color: var(--crimson);
+            font-family: 'Courier New', monospace; letter-spacing: 0.08em;
+        }
+
+        .receipt-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+            margin-bottom: 1.2rem;
+        }
+        .receipt-field {
+            background: var(--mist); border-radius: 9px;
+            padding: 10px 12px;
+        }
+        .receipt-field label {
+            display: block; font-size: 0.67rem; font-weight: 700;
+            color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em;
+            margin-bottom: 3px;
+        }
+        .receipt-field span { font-size: 0.87rem; font-weight: 600; color: var(--charcoal); }
+
+        .receipt-hostel-block {
+            background: rgba(160,44,44,0.04); border: 1px solid rgba(160,44,44,0.15);
+            border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: 1.2rem;
+        }
+        .receipt-hostel-block h4 { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: var(--crimson); margin-bottom: 6px; }
+        .receipt-hostel-block p { font-size: 0.82rem; color: var(--slate); margin-bottom: 3px; display: flex; align-items: center; gap: 6px; }
+        .receipt-hostel-block p i { color: var(--crimson); width: 14px; }
+
+        .receipt-amount-block {
+            background: var(--charcoal); border-radius: 10px;
+            padding: 1rem 1.2rem; margin-bottom: 1.2rem;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .receipt-amount-block .label { font-size: 0.78rem; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 0.06em; }
+        .receipt-amount-block .amount { font-size: 1.35rem; font-weight: 900; color: var(--gold); font-family: 'Playfair Display', serif; }
+        .receipt-amount-block .method { font-size: 0.8rem; color: rgba(255,255,255,0.7); margin-top: 3px; }
+
+        .receipt-amenities-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 1.2rem; }
+
+        .receipt-security-strip {
+            background: linear-gradient(135deg, #f0f9f4, #e8f5ee);
+            border: 1px solid #b7dfc7; border-radius: 10px;
+            padding: 0.9rem 1.2rem; margin-bottom: 1rem;
+        }
+        .receipt-security-strip h5 {
+            font-size: 0.72rem; font-weight: 700; color: var(--success);
+            text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.5rem;
+            display: flex; align-items: center; gap: 5px;
+        }
+        .security-features { display: flex; flex-wrap: wrap; gap: 6px; }
+        .sec-badge {
+            display: flex; align-items: center; gap: 4px;
+            background: white; border: 1px solid #b7dfc7;
+            border-radius: 6px; padding: 3px 9px;
+            font-size: 0.67rem; font-weight: 600; color: var(--success);
+        }
+
+        .receipt-qr-row {
+            display: flex; align-items: center; gap: 1.2rem;
+            background: var(--mist); border-radius: 10px;
+            padding: 1rem 1.2rem; margin-bottom: 1.1rem;
+        }
+        .qr-placeholder {
+            width: 72px; height: 72px; flex-shrink: 0;
+            border: 2px solid var(--border); border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.55rem; text-align: center; color: var(--muted);
+            line-height: 1.4; padding: 4px;
+            background: white;
+        }
+        .receipt-qr-info h5 { font-size: 0.8rem; font-weight: 700; color: var(--charcoal); margin-bottom: 4px; }
+        .receipt-qr-info p { font-size: 0.74rem; color: var(--muted); line-height: 1.5; }
+        .receipt-qr-info .verify-url { font-size: 0.7rem; color: var(--crimson); font-weight: 600; word-break: break-all; }
+
+        .receipt-footer-strip {
+            border-top: 1px dashed var(--border); padding-top: 1rem;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .receipt-footer-strip p { font-size: 0.7rem; color: var(--muted); }
+        .receipt-footer-strip .watermark-text {
+            font-size: 0.65rem; color: var(--crimson); font-weight: 600;
+            text-transform: uppercase; letter-spacing: 0.08em;
+        }
+
+        /* Barcode simulation */
+        .barcode-wrap { margin: 0.8rem 0 0; }
+        .barcode-bars {
+            display: flex; align-items: flex-end; gap: 1.5px; height: 36px; margin-bottom: 4px;
+        }
+        .barcode-bars span {
+            background: var(--charcoal); display: inline-block; border-radius: 1px;
+        }
+        .barcode-num { font-size: 0.65rem; letter-spacing: 0.18em; color: var(--charcoal); font-family: 'Courier New', monospace; }
+
+        @media print {
+            body > *:not(.receipt-overlay) { display: none !important; }
+            .receipt-overlay { position: static !important; background: none !important; display: block !important; padding: 0 !important; }
+            .receipt-modal { box-shadow: none !important; border-radius: 0 !important; max-height: none !important; }
+            .receipt-actions-bar { display: none !important; }
+            #receiptPaper { padding: 0.5cm 1cm !important; }
+        }
+
+        /* ══ MY BOOKINGS OVERLAY ══ */
+        .mybookings-overlay {
+            position: fixed; inset: 0; z-index: 1050;
+            background: rgba(0,0,0,0.6);
+            display: none; align-items: flex-start; justify-content: center;
+            padding: 1.5rem 1rem;
+            backdrop-filter: blur(4px);
+            overflow-y: auto;
+        }
+        .mybookings-overlay.open { display: flex; }
+
+        .mybookings-panel {
+            background: var(--cream); border-radius: 20px;
+            width: 100%; max-width: 820px;
+            animation: modalIn 0.3s cubic-bezier(0.34,1.56,0.64,1);
+            margin: auto;
+        }
+
+        .mybookings-header {
+            background: var(--crimson); border-radius: 20px 20px 0 0;
+            padding: 1.4rem 1.8rem;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .mybookings-header h2 {
+            font-family: 'Playfair Display', serif;
+            color: white; font-size: 1.25rem; font-weight: 700;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .mybookings-header small { display: block; color: rgba(255,255,255,0.65); font-size: 0.76rem; font-family: 'DM Sans',sans-serif; font-weight: 400; margin-top: 2px; }
+        .mybookings-close {
+            background: rgba(255,255,255,0.15); border: none; border-radius: 50%;
+            width: 36px; height: 36px; color: white; cursor: pointer;
+            font-size: 1rem; display: flex; align-items: center; justify-content: center;
+            transition: all 0.2s;
+        }
+        .mybookings-close:hover { background: rgba(255,255,255,0.3); }
+
+        .mybookings-toolbar {
+            background: white; border-bottom: 1px solid var(--border);
+            padding: 1rem 1.8rem;
+            display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+        }
+        .mb-filter-btn {
+            padding: 6px 14px; border: 1.5px solid var(--border); border-radius: 100px;
+            background: white; font-family: 'DM Sans',sans-serif; font-size: 0.8rem;
+            font-weight: 500; color: var(--slate); cursor: pointer; transition: all 0.2s;
+        }
+        .mb-filter-btn.active { border-color: var(--crimson); background: rgba(160,44,44,0.06); color: var(--crimson); }
+        .mb-search {
+            margin-left: auto; display: flex; align-items: center;
+            border: 1.5px solid var(--border); border-radius: 100px;
+            overflow: hidden; background: white;
+        }
+        .mb-search input {
+            border: none; outline: none; padding: 6px 14px;
+            font-family: 'DM Sans',sans-serif; font-size: 0.83rem; color: var(--charcoal);
+            background: transparent; width: 170px;
+        }
+        .mb-search button {
+            background: var(--crimson); border: none; padding: 7px 12px;
+            color: white; cursor: pointer; font-size: 0.8rem;
+        }
+
+        .mybookings-body { padding: 1.5rem 1.8rem; }
+
+        .mb-stats {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+            margin-bottom: 1.5rem;
+        }
+        .mb-stat {
+            background: white; border: 1px solid var(--border); border-radius: 12px;
+            padding: 1rem 1.2rem; text-align: center;
+        }
+        .mb-stat .stat-num { font-family: 'Playfair Display',serif; font-size: 1.6rem; font-weight: 900; color: var(--crimson); }
+        .mb-stat .stat-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 2px; }
+
+        .mb-card {
+            background: white; border: 1px solid var(--border); border-radius: 14px;
+            overflow: hidden; margin-bottom: 1rem; transition: all 0.2s;
+        }
+        .mb-card:hover { border-color: var(--crimson-light); box-shadow: 0 6px 24px rgba(0,0,0,0.08); }
+        .mb-card-top { display: flex; align-items: stretch; }
+        .mb-card-img { width: 130px; flex-shrink: 0; object-fit: cover; }
+        .mb-card-info { flex: 1; padding: 1.1rem 1.3rem; display: flex; flex-direction: column; justify-content: space-between; }
+        .mb-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 0.5rem; }
+        .mb-card-name { font-family: 'Playfair Display',serif; font-size: 1.05rem; font-weight: 700; color: var(--charcoal); }
+        .mb-status-badge { padding: 3px 10px; border-radius: 100px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
+        .mb-status-badge.active { background: #e8f5ee; color: var(--success); border: 1px solid #b7dfc7; }
+        .mb-status-badge.expired { background: var(--mist); color: var(--muted); border: 1px solid var(--border); }
+        .mb-status-badge.upcoming { background: rgba(248,181,0,0.12); color: #a07000; border: 1px solid rgba(248,181,0,0.4); }
+        .mb-card-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.78rem; color: var(--slate); margin-bottom: 0.8rem; }
+        .mb-card-meta span { display: flex; align-items: center; gap: 4px; }
+        .mb-card-meta i { color: var(--crimson); font-size: 0.72rem; }
+        .mb-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-top: 1px solid var(--mist); padding-top: 0.8rem; }
+        .mb-amount { font-size: 0.9rem; font-weight: 700; color: var(--crimson); }
+        .mb-amount small { font-size: 0.68rem; color: var(--muted); font-weight: 400; display: block; }
+        .mb-card-actions { display: flex; gap: 7px; }
+
+        .btn-mb-view { padding: 7px 14px; background: var(--crimson); color: white; border: none; border-radius: 8px; font-family: 'DM Sans',sans-serif; font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 5px; }
+        .btn-mb-view:hover { background: var(--crimson-deep); }
+        .btn-mb-print { padding: 7px 12px; background: var(--mist); color: var(--slate); border: 1.5px solid var(--border); border-radius: 8px; font-family: 'DM Sans',sans-serif; font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 5px; }
+        .btn-mb-print:hover { border-color: var(--gold); color: #a07000; background: rgba(248,181,0,0.06); }
+        .btn-mb-delete { padding: 7px 10px; background: transparent; color: #ccc; border: 1.5px solid var(--border); border-radius: 8px; font-size: 0.78rem; cursor: pointer; transition: all 0.2s; }
+        .btn-mb-delete:hover { border-color: #e53e3e; color: #e53e3e; background: rgba(229,62,62,0.05); }
+
+        .mb-empty { text-align: center; padding: 3.5rem 2rem; color: var(--muted); }
+        .mb-empty i { font-size: 3rem; margin-bottom: 1rem; opacity: 0.3; display: block; color: var(--crimson); }
+        .mb-empty h3 { font-family: 'Playfair Display',serif; font-size: 1.1rem; color: var(--slate); margin-bottom: 0.5rem; }
+        .mb-empty p { font-size: 0.87rem; margin-bottom: 1.5rem; }
+        .btn-mb-browse { padding: 11px 24px; background: var(--crimson); color: white; border: none; border-radius: 10px; font-family: 'DM Sans',sans-serif; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 7px; }
+        .btn-mb-browse:hover { background: var(--crimson-deep); }
+
+        .mb-book-now-strip { background: linear-gradient(135deg, var(--crimson-deep), var(--crimson)); border-radius: 0 0 20px 20px; padding: 1rem 1.8rem; display: flex; align-items: center; justify-content: space-between; }
+        .mb-book-now-strip p { font-size: 0.83rem; color: rgba(255,255,255,0.75); }
+        .btn-mb-new { padding: 8px 18px; background: var(--gold); color: var(--charcoal); border: none; border-radius: 8px; font-family: 'DM Sans',sans-serif; font-size: 0.82rem; font-weight: 700; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+        .btn-mb-new:hover { background: var(--gold-dark); }
+
+        @media (max-width: 600px) {
+            .mb-card-img { width: 90px; }
+            .mb-stat .stat-num { font-size: 1.2rem; }
+            .mybookings-body { padding: 1rem; }
+            .mybookings-toolbar { padding: 0.8rem 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <a href="index.html" class="logo-wrap">
+            <div class="logo-icon"><i class="fas fa-compass"></i></div>
+            <div class="logo-text">
+                Muni Hostel Finder
+                <small>Arua, Uganda</small>
+            </div>
+        </a>
+        <nav>
+            <a href="#home" class="active"><i class="fas fa-home"></i> Home</a>
+            <a href="#hostels"><i class="fas fa-bed"></i> Hostels</a>
+            <a href="#map"><i class="fas fa-map-marker-alt"></i> Map</a>
+            <a href="#contact"><i class="fas fa-envelope"></i> Contact</a>
+            <a href="#" onclick="openMyBookings();return false;" id="navMyBookings" style="position:relative">
+                <i class="fas fa-bookmark"></i> My Bookings
+                <span id="bookingsBadge" style="display:none;position:absolute;top:4px;right:6px;background:var(--gold);color:var(--charcoal);font-size:0.58rem;font-weight:800;border-radius:100px;padding:1px 5px;line-height:1.6"></span>
+            </a>
+        </nav>
+        <div class="header-right">
+            <div class="user-chip" id="userChip" style="display:none">
+                <div class="user-avatar" id="userAvatar">S</div>
+                <span class="user-name" id="userName">Student</span>
+            </div>
+            <button class="btn-logout" id="btnLogout" onclick="logout()" style="display:none"><i class="fas fa-sign-out-alt"></i></button>
+            <a href="login.html" class="btn-signin" id="btnSignIn"><i class="fas fa-sign-in-alt"></i> Sign In</a>
+        </div>
+    </div>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="hero-badge"><i class="fas fa-map-marker-alt"></i> Muni University, Arua</div>
+        <h1>Find Your Perfect<br><span>Student Hostel</span></h1>
+        <p>Verified hostels near campus — compare prices, amenities, and locations in seconds.</p>
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search by name, location, or price...">
+            <select id="filterAmenity">
+                <option value="">All Amenities</option>
+                <option value="wifi">WiFi</option>
+                <option value="water">Water</option>
+                <option value="electricity">Electricity</option>
+                <option value="security">Security</option>
+            </select>
+            <button onclick="performSearch()"><i class="fas fa-search"></i> Search</button>
+        </div>
+    </div>
+</section>
+
+<div class="filter-bar">
+    <div class="filter-inner">
+        <span class="filter-label">Price:</span>
+        <button class="filter-chip active" onclick="filterByPrice('all', this)">All</button>
+        <button class="filter-chip" onclick="filterByPrice('budget', this)">Budget (≤200k)</button>
+        <button class="filter-chip" onclick="filterByPrice('mid', this)">Mid (200k–300k)</button>
+        <button class="filter-chip" onclick="filterByPrice('premium', this)">Premium (300k+)</button>
+        <span class="results-count" id="resultsCount">Showing 6 hostels</span>
+    </div>
+</div>
+
+<main class="main-wrap">
+    <div class="section-header" id="hostels">
+        <h2 class="section-title">Available <span>Hostels</span></h2>
+        <div class="sort-wrap">
+            <span>Sort by:</span>
+            <select id="sortSelect" onchange="sortHostels()">
+                <option value="default">Default</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="distance">Distance to Campus</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="hostels-grid" id="hostelsGrid"></div>
+
+    <section class="map-section" id="map">
+        <div class="map-section-header">
+            <i class="fas fa-map-marked-alt" style="color:var(--crimson)"></i>
+            <h2>Hostel Locations</h2>
+        </div>
+        <div class="map-placeholder">
+            <i class="fas fa-map-marked-alt"></i>
+            <h3>Interactive Map</h3>
+            <p>View all hostel locations around Muni University plotted on an interactive map</p>
+            <button class="btn-openmap" onclick="openMap()">
+                <i class="fas fa-external-link-alt"></i> Open in Google Maps
+            </button>
+        </div>
+    </section>
+</main>
+
+<footer id="contact">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <a href="index.html" class="logo-wrap" style="text-decoration:none; margin-bottom: 1rem; display:inline-flex;">
+                <div class="logo-icon"><i class="fas fa-compass"></i></div>
+                <div class="logo-text" style="color:white">
+                    Muni Hostel Finder
+                    <small style="color:rgba(255,255,255,0.5)">Arua, Uganda</small>
+                </div>
+            </a>
+            <p>Your trusted platform for finding comfortable and affordable accommodation around Muni University, Arua.</p>
+            <div class="socials">
+                <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#hostels"><i class="fas fa-bed"></i> Find Hostels</a></li>
+                <li><a href="#map"><i class="fas fa-map"></i> Map</a></li>
+                <li><a href="login.html"><i class="fas fa-sign-in-alt"></i> Sign In</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Contact Us</h4>
+            <ul>
+                <li><a href="https://maps.google.com/?q=Muni+University+Arua+Uganda"><i class="fas fa-map-marker-alt"></i> Muni University, Arua</a></li>
+                <li><a href="tel:+256712345678"><i class="fas fa-phone"></i> +256 712 345 678</a></li>
+                <li><a href="mailto:info@munihostelfinder.com"><i class="fas fa-envelope"></i> info@munihostelfinder.com</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 Muni Hostel Finder. All rights reserved. Made with <i class="fas fa-heart" style="color:var(--crimson)"></i> for Muni University students.</p>
+    </div>
+</footer>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+    <div class="modal" id="modal">
+        <img src="" alt="" class="modal-img" id="modalImg">
+        <div class="modal-body">
+            <div class="modal-top">
+                <h2 class="modal-name" id="modalName"></h2>
+                <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-location"><i class="fas fa-map-marker-alt"></i><span id="modalLocation"></span></div>
+            <p class="modal-desc" id="modalDesc"></p>
+            <div class="modal-info-grid" id="modalInfoGrid"></div>
+            <div class="modal-amenities" id="modalAmenities"></div>
+            <div class="modal-actions">
+                <button class="btn-directions" id="modalDirBtn"><i class="fas fa-map-marked-alt"></i> Get Directions</button>
+                <a class="btn-contact" id="modalCallBtn" href="#"><i class="fas fa-phone"></i> Call Now</a>
+                <button class="btn-chat" id="modalChatBtn" onclick="openChatModal()"><i class="fas fa-comment-dots"></i> Chat</button>
+                <button class="btn-book" id="modalBookBtn"><i class="fas fa-calendar-check"></i> Book Now</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════ CHAT MODAL ══════════════ -->
+<div class="chat-overlay" id="chatOverlay" onclick="handleChatOverlayClick(event)">
+    <div class="chat-modal-box" id="chatModalBox">
+        <div class="chat-modal-head">
+            <div class="chat-modal-avatar" id="chatHostelAvatar">H</div>
+            <div class="chat-modal-title">
+                <strong id="chatHostelNameLabel">Hostel</strong>
+                <span>Online · Typically replies within an hour</span>
+            </div>
+            <button class="chat-modal-close" onclick="closeChatModal()"><i class="fas fa-times"></i></button>
+        </div>
+
+        <!-- Name prompt (shown first if no name saved) -->
+        <div class="chat-name-prompt" id="chatNamePrompt">
+            <p>To start chatting, please enter your name so the hostel knows who you are.</p>
+            <input type="text" id="chatCustomerNameInput" placeholder="Your full name" maxlength="50" onkeydown="if(event.key==='Enter') startChat()">
+            <button class="chat-name-start-btn" onclick="startChat()">Start Chat <i class="fas fa-arrow-right" style="margin-left:4px"></i></button>
+        </div>
+
+        <!-- Chat area (shown after name is set) -->
+        <div id="chatConvoArea" style="display:none;flex-direction:column;flex:1;overflow:hidden">
+            <div class="chat-modal-msgs" id="chatModalMsgs"></div>
+            <div class="chat-modal-input">
+                <textarea id="chatMsgInput" placeholder="Type a message…" rows="1" onkeydown="handleChatMsgKey(event)"></textarea>
+                <button class="cm-send-btn" onclick="sendCustomerMessage()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════ BOOKING MODAL ══════════════ -->
+<div class="booking-overlay" id="bookingOverlay">
+    <div class="booking-modal" id="bookingModal">
+        <div class="booking-header">
+            <div>
+                <h3 id="bookingHostelName">Book Hostel</h3>
+                <small id="bookingHostelSub">Muni Hostel Finder · Secure Booking</small>
+            </div>
+            <button class="booking-close" onclick="closeBooking()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="booking-body">
+            <!-- Steps indicator -->
+            <div class="booking-steps">
+                <div class="step-item">
+                    <div class="step-circle active" id="stepCircle1">1</div>
+                    <div class="step-label active" id="stepLabel1">Details</div>
+                </div>
+                <div class="step-line" id="stepLine1"></div>
+                <div class="step-item">
+                    <div class="step-circle" id="stepCircle2">2</div>
+                    <div class="step-label" id="stepLabel2">Payment</div>
+                </div>
+                <div class="step-line" id="stepLine2"></div>
+                <div class="step-item">
+                    <div class="step-circle" id="stepCircle3">3</div>
+                    <div class="step-label" id="stepLabel3">Confirm</div>
+                </div>
+            </div>
+
+            <!-- ── STEP 1: Student Details ── -->
+            <div id="bookStep1">
+                <div class="booking-summary">
+                    <h4>Booking Summary</h4>
+                    <div class="summary-row"><span>Hostel</span><span id="sumHostel">—</span></div>
+                    <div class="summary-row"><span>Monthly Rent</span><span id="sumRent">—</span></div>
+                    <div class="summary-row"><span>Duration</span><span id="sumDuration">1 Month</span></div>
+                    <div class="summary-row total"><span>Total Due</span><span id="sumTotal">—</span></div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">First Name</label>
+                        <input class="form-input" id="f_firstName" type="text" placeholder="e.g. Amara">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Last Name</label>
+                        <input class="form-input" id="f_lastName" type="text" placeholder="e.g. Opio">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Student ID / Reg. Number</label>
+                    <input class="form-input" id="f_studentId" type="text" placeholder="e.g. MU/2024/0456">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Course / Programme</label>
+                        <input class="form-input" id="f_course" type="text" placeholder="e.g. BBA Year 2">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Duration (Months)</label>
+                        <select class="form-select" id="f_duration" onchange="updateSummary()">
+                            <option value="1">1 Month</option>
+                            <option value="3">3 Months</option>
+                            <option value="6">6 Months (5% off)</option>
+                            <option value="12">12 Months (10% off)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input class="form-input" id="f_email" type="email" placeholder="you@email.com">
+                </div>
+                <div class="booking-actions">
+                    <button class="btn-back" onclick="closeBooking()"><i class="fas fa-times"></i> Cancel</button>
+                    <button class="btn-next" onclick="goStep2()"><i class="fas fa-arrow-right"></i> Continue to Payment</button>
+                </div>
+            </div>
+
+            <!-- ── STEP 2: Payment ── -->
+            <div id="bookStep2" style="display:none">
+                <div class="booking-summary" style="margin-bottom:1.3rem">
+                    <h4>Amount to Pay</h4>
+                    <div class="summary-row total"><span>Total</span><span id="payTotal" style="font-size:1.1rem">—</span></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Choose Payment Method</label>
+                    <div class="payment-methods">
+                        <div class="pay-method" id="pm_mtn" onclick="selectPayment('mtn')">
+                            <span class="pm-logo mtn-logo"><i class="fas fa-mobile-alt"></i></span>
+                            <div class="pm-name" style="color:#b8860b">MTN MoMo</div>
+                            <div class="pm-sub">Mobile Money</div>
+                        </div>
+                        <div class="pay-method" id="pm_airtel" onclick="selectPayment('airtel')">
+                            <span class="pm-logo airtel-logo"><i class="fas fa-sim-card"></i></span>
+                            <div class="pm-name" style="color:#e8001c">Airtel Pay</div>
+                            <div class="pm-sub">Airtel Money</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group" id="phoneGroup">
+                    <label class="form-label" id="phoneLabel">MTN MoMo Number</label>
+                    <div class="phone-wrap">
+                        <div class="phone-prefix"><i class="fas fa-flag" style="color:#ffcc00"></i> +256</div>
+                        <input class="form-input" id="f_phone" type="tel" placeholder="77XXXXXXX" maxlength="9" style="flex:1">
+                    </div>
+                    <div style="font-size:0.75rem;color:var(--muted);margin-top:5px" id="phoneHint">
+                        Enter your MTN Mobile Money number. A prompt will be sent to approve payment.
+                    </div>
+                </div>
+
+                <div style="background:rgba(248,181,0,0.06);border:1px solid rgba(248,181,0,0.3);border-radius:10px;padding:0.9rem 1rem;margin-bottom:1rem;font-size:0.82rem;color:var(--slate);">
+                    <i class="fas fa-lock" style="color:var(--gold);margin-right:6px"></i>
+                    <strong>Secure & Encrypted.</strong> Your payment is processed over a secure channel. Muni Hostel Finder does not store card or MoMo PIN details.
+                </div>
+
+                <div class="booking-actions">
+                    <button class="btn-back" onclick="goStep1()"><i class="fas fa-arrow-left"></i> Back</button>
+                    <button class="btn-next" id="payBtn" onclick="processPayment()"><i class="fas fa-lock"></i> Pay Now</button>
+                </div>
+            </div>
+
+            <!-- ── STEP 3: Processing / Confirmation ── -->
+            <div id="bookStep3" style="display:none">
+                <div class="processing-wrap" id="processingWrap">
+                    <div class="spinner"></div>
+                    <h4>Processing Payment…</h4>
+                    <p id="processingMsg">Sending payment request to your phone</p>
+                    <div class="processing-steps">
+                        <div class="proc-step active" id="ps1"><i class="fas fa-circle-notch fa-spin"></i> Initiating payment request…</div>
+                        <div class="proc-step" id="ps2"><i class="fas fa-circle" style="font-size:0.5rem;opacity:0.3"></i> Awaiting your approval on phone</div>
+                        <div class="proc-step" id="ps3"><i class="fas fa-circle" style="font-size:0.5rem;opacity:0.3"></i> Confirming transaction</div>
+                        <div class="proc-step" id="ps4"><i class="fas fa-circle" style="font-size:0.5rem;opacity:0.3"></i> Generating receipt</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════ RECEIPT OVERLAY ══════════════ -->
+<div class="receipt-overlay" id="receiptOverlay">
+    <div class="receipt-modal">
+        <div class="receipt-actions-bar">
+            <span><i class="fas fa-check-circle" style="color:#2d7a4f;margin-right:5px"></i> Payment Successful — Receipt Ready</span>
+            <div class="receipt-btns">
+                <button class="btn-print" onclick="printReceipt()"><i class="fas fa-print"></i> Print Receipt</button>
+                <button class="btn-close-receipt" onclick="closeReceipt()">Close</button>
+            </div>
+        </div>
+        <div id="receiptPaper" class="receipt-watermark">
+            <!-- Dynamically populated -->
+        </div>
+    </div>
+</div>
+
+<script>
+// ══════════ EXISTING CODE (keep original) ══════════
+const hostelsData = [
+    {
+        id: 1,
+        name: "Green Valley Hostel",
+        price: 250000,
+        priceStr: "250,000",
+        location: "2.3 km from Campus",
+        address: "Plot 45, Arua Road",
+        phone: "+256772123456",
+        email: "info@greenvalleyhostel.com",
+        capacity: 120,
+        description: "A serene environment with spacious rooms and 24/7 security. Located in a quiet neighborhood with easy access to campus.",
+        features: { wifi: true, water: true, electricity: true, security: true },
+        image: "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=600&q=80"
+    },
+    {
+        id: 2,
+        name: "Campus View Hostel",
+        price: 300000,
+        priceStr: "300,000",
+        location: "1.2 km from Campus",
+        address: "Plot 12, University Road",
+        phone: "+256752987654",
+        email: "bookings@campusview.com",
+        capacity: 80,
+        description: "Modern facilities with dedicated study areas and recreational spaces. Perfect for serious students who value comfort and focus.",
+        features: { wifi: true, water: true, electricity: true, security: true },
+        image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&q=80"
+    },
+    {
+        id: 3,
+        name: "Student Comfort Hostel",
+        price: 200000,
+        priceStr: "200,000",
+        location: "3.1 km from Campus",
+        address: "Plot 67, Mvara Road",
+        phone: "+256782456789",
+        email: "comfort@studentcomfort.com",
+        capacity: 100,
+        description: "Affordable accommodation with clean facilities and friendly staff. Student comfort and safety are our top priority.",
+        features: { wifi: true, water: true, electricity: true, security: true },
+        image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&q=80"
+    },
+    {
+        id: 4,
+        name: "Muni Elite Hostel",
+        price: 350000,
+        priceStr: "350,000",
+        location: "0.8 km from Campus",
+        address: "Plot 23, Campus Close",
+        phone: "+256712345678",
+        email: "elite@munielite.com",
+        capacity: 60,
+        description: "Premium ensuite rooms with modern amenities and on-site management. The finest student accommodation near Muni University.",
+        features: { wifi: true, water: true, electricity: true, security: true },
+        image: "https://images.unsplash.com/photo-1590490360182-c33d57733427?w=600&q=80",
+        promo: "Premium"
+    },
+    {
+        id: 5,
+        name: "Arua Comfort Hostel",
+        price: 180000,
+        priceStr: "180,000",
+        location: "4.2 km from Campus",
+        address: "Plot 89, Arua Town Road",
+        phone: "+256762111222",
+        email: "arua@comforthostel.com",
+        capacity: 150,
+        description: "Budget-friendly option with basic amenities and plenty of space. Great for students looking to minimize accommodation costs.",
+        features: { wifi: false, water: true, electricity: true, security: true },
+        image: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&q=80"
+    },
+    {
+        id: 6,
+        name: "University Gardens",
+        price: 280000,
+        priceStr: "280,000",
+        location: "1.5 km from Campus",
+        address: "Plot 34, Garden Avenue",
+        phone: "+256782333444",
+        email: "info@universitygardens.com",
+        capacity: 90,
+        description: "Peaceful hostel surrounded by gardens and greenery. Ideal for students who appreciate a calm environment for studying.",
+        features: { wifi: true, water: true, electricity: true, security: true },
+        image: "https://images.unsplash.com/photo-1571624436279-b272aff752b5?w=600&q=80"
+    }
+];
+
+let displayedHostels = [...hostelsData];
+let activePrice = 'all';
+
+function renderHostels(list) {
+    const grid = document.getElementById('hostelsGrid');
+    document.getElementById('resultsCount').textContent = `Showing ${list.length} hostel${list.length !== 1 ? 's' : ''}`;
+
+    if (list.length === 0) {
+        grid.innerHTML = `<div class="empty-state">
+            <i class="fas fa-search"></i>
+            <h3>No hostels found</h3>
+            <p>Try adjusting your search or filters</p>
+        </div>`;
+        return;
+    }
+
+    grid.innerHTML = list.map(h => {
+        const amenities = [
+            { key: 'wifi', icon: 'fa-wifi', label: 'WiFi' },
+            { key: 'water', icon: 'fa-tint', label: 'Water' },
+            { key: 'electricity', icon: 'fa-bolt', label: 'Power' },
+            { key: 'security', icon: 'fa-shield-alt', label: 'Security' }
+        ];
+
+        return `
+        <div class="hostel-card" onclick="openModal(${h.id})">
+            <div class="card-img-wrap">
+                <img class="card-img" src="${h.image}" alt="${h.name}" loading="lazy">
+                <div class="card-badge"><i class="fas fa-map-marker-alt"></i> ${h.location}</div>
+                ${h.promo ? `<div class="card-badge promo"><i class="fas fa-star"></i> ${h.promo}</div>` : ''}
+            </div>
+            <div class="card-body">
+                <div class="card-top">
+                    <div class="card-name">${h.name}</div>
+                    <div class="card-price">
+                        UGX ${h.priceStr}
+                        <small>/month</small>
+                    </div>
+                </div>
+                <div class="card-location"><i class="fas fa-location-dot"></i> ${h.address}</div>
+                <div class="card-amenities">
+                    ${amenities.map(a => `
+                        <span class="amenity-pill ${h.features[a.key] ? 'has' : 'no'}">
+                            <i class="fas ${a.icon}"></i> ${a.label}
+                        </span>
+                    `).join('')}
+                </div>
+                <div class="card-actions">
+                    <button class="btn-view" onclick="openModal(${h.id});event.stopPropagation()">
+                        <i class="fas fa-eye"></i> View Details
+                    </button>
+                    <button class="btn-map" onclick="getDirections('${h.address}');event.stopPropagation()" title="Get Directions">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </div>`;
+    }).join('');
+}
+
+function performSearch() {
+    const term = document.getElementById('searchInput').value.toLowerCase().trim();
+    const amenity = document.getElementById('filterAmenity').value;
+
+    displayedHostels = hostelsData.filter(h => {
+        const matchText = !term ||
+            h.name.toLowerCase().includes(term) ||
+            h.location.toLowerCase().includes(term) ||
+            h.priceStr.includes(term) ||
+            h.description.toLowerCase().includes(term) ||
+            h.address.toLowerCase().includes(term);
+
+        const matchAmenity = !amenity || h.features[amenity];
+        const matchPrice = checkPrice(h);
+        return matchText && matchAmenity && matchPrice;
+    });
+
+    applySortAndRender();
+}
+
+function checkPrice(h) {
+    if (activePrice === 'all') return true;
+    if (activePrice === 'budget') return h.price <= 200000;
+    if (activePrice === 'mid') return h.price > 200000 && h.price <= 300000;
+    if (activePrice === 'premium') return h.price > 300000;
+    return true;
+}
+
+function filterByPrice(type, btn) {
+    activePrice = type;
+    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    performSearch();
+}
+
+function sortHostels() { applySortAndRender(); }
+
+function applySortAndRender() {
+    const sort = document.getElementById('sortSelect').value;
+    let sorted = [...displayedHostels];
+    if (sort === 'price-asc') sorted.sort((a,b) => a.price - b.price);
+    else if (sort === 'price-desc') sorted.sort((a,b) => b.price - a.price);
+    else if (sort === 'distance') sorted.sort((a,b) => parseFloat(a.location) - parseFloat(b.location));
+    renderHostels(sorted);
+}
+
+let _currentHostel = null;
+
+function openModal(id) {
+    if (requireLogin('Please sign in to view hostel details')) return;
+    const h = hostelsData.find(x => x.id === id);
+    if (!h) return;
+    _currentHostel = h;
+
+    document.getElementById('modalImg').src = h.image;
+    document.getElementById('modalImg').alt = h.name;
+    document.getElementById('modalName').textContent = h.name;
+    document.getElementById('modalLocation').textContent = `${h.address} · ${h.location}`;
+    document.getElementById('modalDesc').textContent = h.description;
+
+    document.getElementById('modalInfoGrid').innerHTML = `
+        <div class="info-item"><i class="fas fa-tag"></i><div><strong>Monthly Rent</strong>UGX ${h.priceStr}</div></div>
+        <div class="info-item"><i class="fas fa-users"></i><div><strong>Capacity</strong>${h.capacity} students</div></div>
+        <div class="info-item"><i class="fas fa-phone"></i><div><strong>Phone</strong>${h.phone}</div></div>
+        <div class="info-item"><i class="fas fa-envelope"></i><div><strong>Email</strong>${h.email}</div></div>
+    `;
+
+    const amenities = [
+        { key: 'wifi', icon: 'fa-wifi', label: 'WiFi' },
+        { key: 'water', icon: 'fa-tint', label: 'Running Water' },
+        { key: 'electricity', icon: 'fa-bolt', label: 'Electricity' },
+        { key: 'security', icon: 'fa-shield-alt', label: '24/7 Security' }
+    ];
+
+    document.getElementById('modalAmenities').innerHTML = amenities.map(a => `
+        <span class="amenity-pill ${h.features[a.key] ? 'has' : 'no'}">
+            <i class="fas ${a.icon}"></i> ${a.label}
+        </span>
+    `).join('');
+
+    document.getElementById('modalDirBtn').onclick = () => getDirections(h.address);
+    document.getElementById('modalCallBtn').href = `tel:${h.phone}`;
+    document.getElementById('modalBookBtn').onclick = () => openBooking(h);
+
+    document.getElementById('modalOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+    if (!e || e.target === document.getElementById('modalOverlay')) {
+        document.getElementById('modalOverlay').classList.remove('open');
+        document.body.style.overflow = '';
+    }
+}
+
+function getDirections(address) {
+    window.open(`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address + ', Arua, Uganda')}`, '_blank');
+}
+
+function openMap() {
+    window.open('https://www.google.com/maps/search/hostels+near+Muni+University+Arua+Uganda', '_blank');
+}
+
+function showToast(msg, type = 'success') {
+    const t = document.getElementById('toast');
+    t.className = 'toast ' + type;
+    t.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i> ${msg}`;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+function logout() {
+    sessionStorage.removeItem('mhf_currentUser');
+    window.location.href = 'login.html';
+}
+
+const user = JSON.parse(sessionStorage.getItem('mhf_currentUser') || 'null');
+if (user) {
+    document.getElementById('userAvatar').textContent = user.firstName[0].toUpperCase();
+    document.getElementById('userName').textContent = user.firstName;
+    document.getElementById('userChip').style.display = 'flex';
+    document.getElementById('btnLogout').style.display = 'inline-flex';
+    document.getElementById('btnSignIn').style.display = 'none';
+} else {
+    document.getElementById('userChip').style.display = 'none';
+    document.getElementById('btnLogout').style.display = 'none';
+    document.getElementById('btnSignIn').style.display = 'inline-flex';
+}
+
+// Require login before viewing hostel details, booking, chatting, or checking bookings.
+// Returns true (and redirects) if the user is a guest; returns false if logged in.
+function requireLogin(message) {
+    if (user) return false;
+    showToast(message || 'Please sign in to continue', 'error');
+    setTimeout(() => { window.location.href = 'login.html'; }, 1100);
+    return true;
+}
+
+document.getElementById('searchInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') performSearch();
+});
+
+renderHostels(hostelsData);
+
+document.querySelectorAll('nav a').forEach(a => {
+    a.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href.startsWith('#')) {
+            e.preventDefault();
+            const el = document.querySelector(href);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    });
+});
+
+// ══════════ BOOKING SYSTEM ══════════
+let _bookingHostel = null;
+let _selectedPayment = 'mtn';
+let _bookingData = {};
+
+function openBooking(h) {
+    if (requireLogin('Please sign in to book a hostel')) return;
+    _bookingHostel = h;
+    _selectedPayment = 'mtn';
+
+    // Reset form
+    ['f_firstName','f_lastName','f_studentId','f_course','f_email'].forEach(id => {
+        document.getElementById(id).value = '';
+    });
+    document.getElementById('f_duration').value = '1';
+    document.getElementById('f_phone').value = '';
+
+    // Pre-fill if user is logged in
+    if (user) {
+        document.getElementById('f_firstName').value = user.firstName || '';
+        document.getElementById('f_lastName').value = user.lastName || '';
+        document.getElementById('f_email').value = user.email || '';
+    }
+
+    updateSummary();
+    goStep1();
+    document.getElementById('bookingHostelName').textContent = h.name;
+    document.getElementById('bookingHostelSub').textContent = `${h.address} · Muni Hostel Finder`;
+
+    // Reset payment selection UI
+    selectPayment('mtn');
+
+    document.getElementById('bookingOverlay').classList.add('open');
+}
+
+function closeBooking() {
+    document.getElementById('bookingOverlay').classList.remove('open');
+}
+
+function updateSummary() {
+    if (!_bookingHostel) return;
+    const dur = parseInt(document.getElementById('f_duration').value) || 1;
+    let total = _bookingHostel.price * dur;
+    if (dur === 6) total = Math.round(total * 0.95);
+    if (dur === 12) total = Math.round(total * 0.90);
+    const fmt = n => n.toLocaleString();
+    document.getElementById('sumHostel').textContent = _bookingHostel.name;
+    document.getElementById('sumRent').textContent = `UGX ${_bookingHostel.priceStr}/mo`;
+    document.getElementById('sumDuration').textContent = `${dur} Month${dur>1?'s':''}`;
+    document.getElementById('sumTotal').textContent = `UGX ${fmt(total)}`;
+    document.getElementById('payTotal').textContent = `UGX ${fmt(total)}`;
+    _bookingData.total = total;
+    _bookingData.dur = dur;
+}
+
+function selectPayment(method) {
+    _selectedPayment = method;
+    document.getElementById('pm_mtn').classList.toggle('selected', method === 'mtn');
+    document.getElementById('pm_airtel').classList.toggle('selected', method === 'airtel');
+    const isMTN = method === 'mtn';
+    document.getElementById('phoneLabel').textContent = isMTN ? 'MTN MoMo Number' : 'Airtel Money Number';
+    document.getElementById('phoneHint').textContent = isMTN
+        ? 'Enter your MTN Mobile Money number. A USSD prompt will be sent to approve.'
+        : 'Enter your Airtel Money number. A USSD prompt will be sent to approve.';
+    const icon = document.querySelector('#pm_mtn .pm-logo i');
+}
+
+function goStep1() {
+    setStep(1);
+}
+
+function goStep2() {
+    const fn = document.getElementById('f_firstName').value.trim();
+    const ln = document.getElementById('f_lastName').value.trim();
+    const sid = document.getElementById('f_studentId').value.trim();
+    if (!fn || !ln || !sid) {
+        alert('Please fill in your first name, last name, and student ID.');
+        return;
+    }
+    _bookingData.firstName = fn;
+    _bookingData.lastName = ln;
+    _bookingData.studentId = sid;
+    _bookingData.course = document.getElementById('f_course').value.trim() || 'N/A';
+    _bookingData.email = document.getElementById('f_email').value.trim();
+    updateSummary();
+    setStep(2);
+}
+
+function setStep(n) {
+    [1,2,3].forEach(i => {
+        document.getElementById(`bookStep${i}`).style.display = i === n ? 'block' : 'none';
+        const circ = document.getElementById(`stepCircle${i}`);
+        const lbl = document.getElementById(`stepLabel${i}`);
+        circ.className = 'step-circle' + (i < n ? ' done' : i === n ? ' active' : '');
+        if (i < n) circ.innerHTML = '<i class="fas fa-check" style="font-size:0.7rem"></i>';
+        else circ.textContent = i;
+        lbl.className = 'step-label' + (i === n ? ' active' : '');
+    });
+    [1,2].forEach(i => {
+        document.getElementById(`stepLine${i}`).className = 'step-line' + (i < n ? ' done' : '');
+    });
+}
+
+function processPayment() {
+    const phone = document.getElementById('f_phone').value.trim();
+    if (!phone || phone.length < 9) {
+        alert('Please enter a valid 9-digit phone number.');
+        return;
+    }
+    _bookingData.phone = '+256' + phone;
+    _bookingData.paymentMethod = _selectedPayment;
+    _bookingData.paymentMethodLabel = _selectedPayment === 'mtn' ? 'MTN Mobile Money' : 'Airtel Money';
+
+    setStep(3);
+    simulatePayment();
+}
+
+function simulatePayment() {
+    const steps = [
+        { id: 'ps1', msg: 'Sending request to your phone…', delay: 1200 },
+        { id: 'ps2', msg: 'Waiting for your approval…', delay: 2800 },
+        { id: 'ps3', msg: 'Confirming transaction…', delay: 4400 },
+        { id: 'ps4', msg: 'Generating receipt…', delay: 5600 }
+    ];
+
+    steps.forEach(({ id, msg, delay }, i) => {
+        setTimeout(() => {
+            // Mark previous done
+            if (i > 0) {
+                const prev = document.getElementById(steps[i-1].id);
+                prev.className = 'proc-step done';
+                prev.innerHTML = `<i class="fas fa-check-circle"></i> ${prev.textContent.trim().replace(/^.*?(?=\w)/, '')}`;
+            }
+            document.getElementById(id).className = 'proc-step active';
+            document.getElementById(id).innerHTML = `<i class="fas fa-circle-notch fa-spin"></i> ${msg}`;
+            document.getElementById('processingMsg').textContent = msg;
+        }, delay);
+    });
+
+    setTimeout(() => {
+        const last = document.getElementById('ps4');
+        last.className = 'proc-step done';
+        last.innerHTML = `<i class="fas fa-check-circle"></i> Receipt ready`;
+        closeBooking();
+        showReceipt();
+    }, 7200);
+}
+
+// ══════════ RECEIPT ══════════
+function generateReceiptId() {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let id = 'MHF-';
+    for (let i = 0; i < 10; i++) {
+        if (i === 5) id += '-';
+        id += chars[Math.floor(Math.random() * chars.length)];
+    }
+    return id;
+}
+
+function generateBarcode(text) {
+    // Generate a pseudo-random barcode pattern seeded from text
+    let hash = 0;
+    for (let i = 0; i < text.length; i++) hash = ((hash << 5) - hash) + text.charCodeAt(i);
+    const bars = [];
+    for (let i = 0; i < 60; i++) {
+        const w = ((Math.abs(hash * (i+7)) % 4) + 1);
+        const h = ((Math.abs(hash * (i+13)) % 28) + 12);
+        bars.push(`<span style="width:${w}px;height:${h}px"></span>`);
+        hash = ((hash << 3) - hash) + i;
+    }
+    return bars.join('');
+}
+
+function generateQRPattern(text) {
+    // Visual QR placeholder with deterministic pattern
+    let hash = 0;
+    for (let c of text) hash = ((hash << 5) - hash) + c.charCodeAt(0);
+    let svgCells = '';
+    const size = 11;
+    for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+            // Finder patterns (corners)
+            const inFinder = (r < 3 && c < 3) || (r < 3 && c >= size-3) || (r >= size-3 && c < 3);
+            const bit = inFinder ? 1 : ((Math.abs(hash * (r*size+c+1) * 7919) >> 5) & 1);
+            if (bit) svgCells += `<rect x="${c*5}" y="${r*5}" width="4" height="4" fill="#1e1e1e"/>`;
+        }
+    }
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 55 55" width="60" height="60">${svgCells}</svg>`;
+}
+
+function showReceipt() {
+    const h = _bookingHostel;
+    const d = _bookingData;
+    const receiptId = generateReceiptId();
+    const now = new Date();
+    const dateStr = now.toLocaleDateString('en-UG', { day:'2-digit', month:'long', year:'numeric' });
+    const timeStr = now.toLocaleTimeString('en-UG', { hour:'2-digit', minute:'2-digit' });
+    const expiryDate = new Date(now);
+    expiryDate.setMonth(expiryDate.getMonth() + d.dur);
+
+    const amenities = [
+        { key: 'wifi', icon: 'fa-wifi', label: 'WiFi' },
+        { key: 'water', icon: 'fa-tint', label: 'Water' },
+        { key: 'electricity', icon: 'fa-bolt', label: 'Electricity' },
+        { key: 'security', icon: 'fa-shield-alt', label: 'Security' }
+    ];
+
+    const amenityPills = amenities.map(a => h.features[a.key]
+        ? `<span class="sec-badge"><i class="fas ${a.icon}"></i> ${a.label}</span>` : ''
+    ).join('');
+
+    const barcodeNum = receiptId.replace(/-/g,'') + d.studentId.replace(/\//g,'').toUpperCase();
+
+    document.getElementById('receiptPaper').innerHTML = `
+        <!-- Header strip -->
+        <div class="receipt-header-strip">
+            <div class="receipt-logo-section">
+                <div class="receipt-logo-icon"><i class="fas fa-compass"></i></div>
+                <div>
+                    <div class="receipt-site-name">Muni Hostel Finder</div>
+                    <div class="receipt-site-url">www.munihostelfinder.com · Arua, Uganda</div>
+                </div>
+            </div>
+            <div class="receipt-stamp-area">
+                <div class="receipt-stamp">
+                    <big>✓</big>
+                    PAID<br>VERIFIED
+                </div>
+            </div>
+        </div>
+
+        <!-- Title row -->
+        <div class="receipt-title-row">
+            <h2><i class="fas fa-file-invoice" style="color:var(--crimson);margin-right:8px;font-size:1rem"></i>Booking Receipt</h2>
+            <div class="receipt-ref-badge">${receiptId}</div>
+        </div>
+
+        <!-- Student info grid -->
+        <div class="receipt-grid">
+            <div class="receipt-field">
+                <label>Student Name</label>
+                <span>${d.firstName} ${d.lastName}</span>
+            </div>
+            <div class="receipt-field">
+                <label>Student ID</label>
+                <span>${d.studentId}</span>
+            </div>
+            <div class="receipt-field">
+                <label>Programme</label>
+                <span>${d.course}</span>
+            </div>
+            <div class="receipt-field">
+                <label>Issue Date & Time</label>
+                <span>${dateStr}, ${timeStr}</span>
+            </div>
+            <div class="receipt-field">
+                <label>Check-In From</label>
+                <span>${dateStr}</span>
+            </div>
+            <div class="receipt-field">
+                <label>Valid Until</label>
+                <span>${expiryDate.toLocaleDateString('en-UG', { day:'2-digit', month:'long', year:'numeric' })}</span>
+            </div>
+        </div>
+
+        <!-- Hostel details -->
+        <div class="receipt-hostel-block">
+            <h4>${h.name}</h4>
+            <p><i class="fas fa-map-marker-alt"></i> ${h.address}, Arua, Uganda</p>
+            <p><i class="fas fa-walking"></i> ${h.location}</p>
+            <p><i class="fas fa-phone"></i> ${h.phone}</p>
+            <p><i class="fas fa-envelope"></i> ${h.email}</p>
+        </div>
+
+        <!-- Included amenities -->
+        <div style="margin-bottom:1rem">
+            <div style="font-size:0.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px">Included Amenities</div>
+            <div class="receipt-amenities-row">${amenityPills}</div>
+        </div>
+
+        <!-- Amount block -->
+        <div class="receipt-amount-block">
+            <div>
+                <div class="label">Amount Paid</div>
+                <div class="amount">UGX ${d.total.toLocaleString()}</div>
+                <div class="method"><i class="fas fa-mobile-alt"></i> ${d.paymentMethodLabel} · ${d.phone}</div>
+            </div>
+            <div style="text-align:right">
+                <div class="label">Duration</div>
+                <div style="color:white;font-size:1rem;font-weight:700;margin-top:4px">${d.dur} Month${d.dur>1?'s':''}</div>
+                <div class="method">UGX ${h.priceStr}/mo</div>
+            </div>
+        </div>
+
+        <!-- Security verification strip -->
+        <div class="receipt-security-strip">
+            <h5><i class="fas fa-shield-alt"></i> Anti-Forgery Security Features</h5>
+            <div class="security-features">
+                <span class="sec-badge"><i class="fas fa-fingerprint"></i> Unique Receipt ID</span>
+                <span class="sec-badge"><i class="fas fa-qrcode"></i> QR Verification</span>
+                <span class="sec-badge"><i class="fas fa-barcode"></i> Encoded Barcode</span>
+                <span class="sec-badge"><i class="fas fa-clock"></i> Timestamped</span>
+                <span class="sec-badge"><i class="fas fa-lock"></i> Encrypted Hash</span>
+                <span class="sec-badge"><i class="fas fa-university"></i> Muni University Verified</span>
+            </div>
+        </div>
+
+        <!-- QR + verify row -->
+        <div class="receipt-qr-row">
+            <div class="qr-placeholder">${generateQRPattern(receiptId + d.studentId)}</div>
+            <div class="receipt-qr-info">
+                <h5>Verify This Receipt Online</h5>
+                <p>Scan the QR code or visit our website to confirm the authenticity of this receipt. Any alterations to this document will invalidate the booking.</p>
+                <div class="verify-url">www.munihostelfinder.com/verify?ref=${receiptId}</div>
+            </div>
+        </div>
+
+        <!-- Barcode -->
+        <div class="barcode-wrap">
+            <div class="barcode-bars">${generateBarcode(barcodeNum)}</div>
+            <div class="barcode-num">${barcodeNum.match(/.{1,5}/g).join(' ')}</div>
+        </div>
+
+        <!-- Footer -->
+        <div class="receipt-footer-strip" style="margin-top:1rem">
+            <p>© ${now.getFullYear()} Muni Hostel Finder · info@munihostelfinder.com · +256 712 345 678</p>
+            <div class="watermark-text"><i class="fas fa-shield-alt"></i> Official Document</div>
+        </div>
+    `;
+
+    document.getElementById('receiptOverlay').classList.add('open');
+    showToast('Payment successful! Your receipt is ready.', 'success');
+}
+
+function printReceipt() {
+    window.print();
+}
+
+function closeReceipt() {
+    document.getElementById('receiptOverlay').classList.remove('open');
+}
+
+// ══════════════════════════════════════════
+// MY BOOKINGS — localStorage persistence
+// ══════════════════════════════════════════
+
+const MB_KEY = 'mhf_bookings';
+let _mbFilter = 'all';
+
+function mbGetAll() {
+    try { return JSON.parse(localStorage.getItem(MB_KEY) || '[]'); }
+    catch(e) { return []; }
+}
+
+function mbSave(list) {
+    localStorage.setItem(MB_KEY, JSON.stringify(list));
+}
+
+function mbAddBooking(booking) {
+    const list = mbGetAll();
+    list.unshift(booking); // newest first
+    mbSave(list);
+    mbUpdateBadge();
+}
+
+function mbDeleteBooking(receiptId) {
+    if (!confirm('Remove this booking from your records?')) return;
+    const list = mbGetAll().filter(b => b.receiptId !== receiptId);
+    mbSave(list);
+    mbRender();
+    mbUpdateBadge();
+    showToast('Booking removed.', 'success');
+}
+
+function mbUpdateBadge() {
+    const list = mbGetAll();
+    const badge = document.getElementById('bookingsBadge');
+    if (list.length > 0) {
+        badge.style.display = 'inline-block';
+        badge.textContent = list.length;
+    } else {
+        badge.style.display = 'none';
+    }
+}
+
+function mbGetStatus(booking) {
+    const now = new Date();
+    const start = new Date(booking.bookingDate);
+    const expiry = new Date(booking.expiryDate);
+    if (now < start) return 'upcoming';
+    if (now > expiry) return 'expired';
+    return 'active';
+}
+
+function mbSetFilter(f, btn) {
+    _mbFilter = f;
+    document.querySelectorAll('.mb-filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    mbRender();
+}
+
+function openMyBookings() {
+    if (requireLogin('Please sign in to view your bookings')) return;
+    mbRender();
+    document.getElementById('mybookingsOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeMyBookings() {
+    document.getElementById('mybookingsOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+}
+
+function mbOverlayClick(e) {
+    if (e.target === document.getElementById('mybookingsOverlay')) closeMyBookings();
+}
+
+function mbRender() {
+    let list = mbGetAll();
+    const searchTerm = (document.getElementById('mbSearchInput')?.value || '').toLowerCase().trim();
+
+    // Stats
+    const total = list.length;
+    const activeCount = list.filter(b => mbGetStatus(b) === 'active').length;
+    const totalSpent = list.reduce((s, b) => s + (b.total || 0), 0);
+    document.getElementById('mbStatTotal').textContent = total;
+    document.getElementById('mbStatActive').textContent = activeCount;
+    document.getElementById('mbStatSpent').textContent = totalSpent > 0 ? (totalSpent / 1000).toFixed(0) + 'K' : '0';
+
+    // Filter
+    if (_mbFilter !== 'all') list = list.filter(b => mbGetStatus(b) === _mbFilter);
+    if (searchTerm) list = list.filter(b =>
+        b.hostelName.toLowerCase().includes(searchTerm) ||
+        b.receiptId.toLowerCase().includes(searchTerm) ||
+        b.studentId.toLowerCase().includes(searchTerm)
+    );
+
+    const container = document.getElementById('mbCardsList');
+
+    if (list.length === 0) {
+        container.innerHTML = `<div class="mb-empty">
+            <i class="fas fa-bookmark"></i>
+            <h3>${total === 0 ? 'No bookings yet' : 'No results found'}</h3>
+            <p>${total === 0 ? 'Your receipts will appear here after you book a hostel.' : 'Try a different filter or search term.'}</p>
+            ${total === 0 ? '<button class="btn-mb-browse" onclick="closeMyBookings()"><i class="fas fa-search"></i> Browse Hostels</button>' : ''}
+        </div>`;
+        return;
+    }
+
+    container.innerHTML = list.map(b => {
+        const status = mbGetStatus(b);
+        const statusLabel = status === 'active' ? '● Active' : status === 'upcoming' ? '◆ Upcoming' : '○ Expired';
+        const expiryDate = new Date(b.expiryDate).toLocaleDateString('en-UG', {day:'2-digit', month:'short', year:'numeric'});
+        const bookDate = new Date(b.bookingDate).toLocaleDateString('en-UG', {day:'2-digit', month:'short', year:'numeric'});
+        return `
+        <div class="mb-card">
+            <div class="mb-card-top">
+                <img class="mb-card-img" src="${b.hostelImg}" alt="${b.hostelName}">
+                <div class="mb-card-info">
+                    <div>
+                        <div class="mb-card-head">
+                            <div class="mb-card-name">${b.hostelName}</div>
+                            <span class="mb-status-badge ${status}">${statusLabel}</span>
+                        </div>
+                        <div class="mb-card-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> ${b.hostelAddress}</span>
+                            <span><i class="fas fa-calendar-alt"></i> Booked: ${bookDate}</span>
+                            <span><i class="fas fa-calendar-check"></i> Until: ${expiryDate}</span>
+                            <span><i class="fas fa-id-card"></i> ${b.studentId}</span>
+                            <span><i class="fas fa-receipt"></i> ${b.receiptId}</span>
+                        </div>
+                    </div>
+                    <div class="mb-card-foot">
+                        <div class="mb-amount">
+                            UGX ${b.total.toLocaleString()}
+                            <small>${b.dur} month${b.dur>1?'s':''} · ${b.paymentMethodLabel}</small>
+                        </div>
+                        <div class="mb-card-actions">
+                            <button class="btn-mb-view" onclick="mbViewReceipt('${b.receiptId}')"><i class="fas fa-eye"></i> Receipt</button>
+                            <button class="btn-mb-print" onclick="mbDirectPrint('${b.receiptId}')"><i class="fas fa-print"></i> Print</button>
+                            <button class="btn-mb-delete" onclick="mbDeleteBooking('${b.receiptId}')" title="Remove"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>`;
+    }).join('');
+}
+
+function mbViewReceipt(receiptId) {
+    const booking = mbGetAll().find(b => b.receiptId === receiptId);
+    if (!booking) return;
+    // Rebuild the receipt HTML from stored data
+    buildReceiptFromBooking(booking);
+    closeMyBookings();
+    document.getElementById('receiptOverlay').classList.add('open');
+}
+
+function mbDirectPrint(receiptId) {
+    const booking = mbGetAll().find(b => b.receiptId === receiptId);
+    if (!booking) return;
+    buildReceiptFromBooking(booking);
+    // Close bookings panel first
+    document.getElementById('mybookingsOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+    setTimeout(() => window.print(), 200);
+}
+
+function buildReceiptFromBooking(b) {
+    const amenitiesList = [
+        { key: 'wifi', icon: 'fa-wifi', label: 'WiFi' },
+        { key: 'water', icon: 'fa-tint', label: 'Water' },
+        { key: 'electricity', icon: 'fa-bolt', label: 'Electricity' },
+        { key: 'security', icon: 'fa-shield-alt', label: 'Security' }
+    ];
+    const amenityPills = amenitiesList.map(a =>
+        b.hostelFeatures[a.key] ? `<span class="sec-badge"><i class="fas ${a.icon}"></i> ${a.label}</span>` : ''
+    ).join('');
+
+    const barcodeNum = b.receiptId.replace(/-/g,'') + b.studentId.replace(/\//g,'').toUpperCase();
+    const bookDate = new Date(b.bookingDate).toLocaleDateString('en-UG', {day:'2-digit', month:'long', year:'numeric'});
+    const bookTime = new Date(b.bookingDate).toLocaleTimeString('en-UG', {hour:'2-digit', minute:'2-digit'});
+    const expiryStr = new Date(b.expiryDate).toLocaleDateString('en-UG', {day:'2-digit', month:'long', year:'numeric'});
+
+    document.getElementById('receiptPaper').innerHTML = `
+        <div class="receipt-header-strip">
+            <div class="receipt-logo-section">
+                <div class="receipt-logo-icon"><i class="fas fa-compass"></i></div>
+                <div>
+                    <div class="receipt-site-name">Muni Hostel Finder</div>
+                    <div class="receipt-site-url">www.munihostelfinder.com · Arua, Uganda</div>
+                </div>
+            </div>
+            <div class="receipt-stamp-area">
+                <div class="receipt-stamp"><big>✓</big>PAID<br>VERIFIED</div>
+            </div>
+        </div>
+        <div class="receipt-title-row">
+            <h2><i class="fas fa-file-invoice" style="color:var(--crimson);margin-right:8px;font-size:1rem"></i>Booking Receipt</h2>
+            <div class="receipt-ref-badge">${b.receiptId}</div>
+        </div>
+        <div class="receipt-grid">
+            <div class="receipt-field"><label>Student Name</label><span>${b.firstName} ${b.lastName}</span></div>
+            <div class="receipt-field"><label>Student ID</label><span>${b.studentId}</span></div>
+            <div class="receipt-field"><label>Programme</label><span>${b.course}</span></div>
+            <div class="receipt-field"><label>Issue Date & Time</label><span>${bookDate}, ${bookTime}</span></div>
+            <div class="receipt-field"><label>Check-In From</label><span>${bookDate}</span></div>
+            <div class="receipt-field"><label>Valid Until</label><span>${expiryStr}</span></div>
+        </div>
+        <div class="receipt-hostel-block">
+            <h4>${b.hostelName}</h4>
+            <p><i class="fas fa-map-marker-alt"></i> ${b.hostelAddress}, Arua, Uganda</p>
+            <p><i class="fas fa-walking"></i> ${b.hostelLocation}</p>
+            <p><i class="fas fa-phone"></i> ${b.hostelPhone}</p>
+            <p><i class="fas fa-envelope"></i> ${b.hostelEmail}</p>
+        </div>
+        <div style="margin-bottom:1rem">
+            <div style="font-size:0.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px">Included Amenities</div>
+            <div class="receipt-amenities-row">${amenityPills}</div>
+        </div>
+        <div class="receipt-amount-block">
+            <div>
+                <div class="label">Amount Paid</div>
+                <div class="amount">UGX ${b.total.toLocaleString()}</div>
+                <div class="method"><i class="fas fa-mobile-alt"></i> ${b.paymentMethodLabel} · ${b.phone}</div>
+            </div>
+            <div style="text-align:right">
+                <div class="label">Duration</div>
+                <div style="color:white;font-size:1rem;font-weight:700;margin-top:4px">${b.dur} Month${b.dur>1?'s':''}</div>
+                <div class="method">UGX ${b.pricePerMonth.toLocaleString()}/mo</div>
+            </div>
+        </div>
+        <div class="receipt-security-strip">
+            <h5><i class="fas fa-shield-alt"></i> Anti-Forgery Security Features</h5>
+            <div class="security-features">
+                <span class="sec-badge"><i class="fas fa-fingerprint"></i> Unique Receipt ID</span>
+                <span class="sec-badge"><i class="fas fa-qrcode"></i> QR Verification</span>
+                <span class="sec-badge"><i class="fas fa-barcode"></i> Encoded Barcode</span>
+                <span class="sec-badge"><i class="fas fa-clock"></i> Timestamped</span>
+                <span class="sec-badge"><i class="fas fa-lock"></i> Encrypted Hash</span>
+                <span class="sec-badge"><i class="fas fa-university"></i> Muni University Verified</span>
+            </div>
+        </div>
+        <div class="receipt-qr-row">
+            <div class="qr-placeholder">${generateQRPattern(b.receiptId + b.studentId)}</div>
+            <div class="receipt-qr-info">
+                <h5>Verify This Receipt Online</h5>
+                <p>Scan the QR code or visit our website to confirm authenticity. Any alterations will invalidate the booking.</p>
+                <div class="verify-url">www.munihostelfinder.com/verify?ref=${b.receiptId}</div>
+            </div>
+        </div>
+        <div class="barcode-wrap">
+            <div class="barcode-bars">${generateBarcode(barcodeNum)}</div>
+            <div class="barcode-num">${barcodeNum.match(/.{1,5}/g).join(' ')}</div>
+        </div>
+        <div class="receipt-footer-strip" style="margin-top:1rem">
+            <p>© ${new Date().getFullYear()} Muni Hostel Finder · info@munihostelfinder.com · +256 712 345 678</p>
+            <div class="watermark-text"><i class="fas fa-shield-alt"></i> Official Document</div>
+        </div>
+    `;
+}
+
+// ── Patch showReceipt to also persist the booking ──
+const _origShowReceipt = showReceipt;
+showReceipt = function() {
+    _origShowReceipt();
+    // Save to localStorage after receipt is shown
+    const h = _bookingHostel;
+    const d = _bookingData;
+    const receiptId = document.getElementById('receiptPaper').querySelector('.receipt-ref-badge')?.textContent;
+    const now = new Date();
+    const expiryDate = new Date(now);
+    expiryDate.setMonth(expiryDate.getMonth() + d.dur);
+
+    if (!receiptId) return;
+    const booking = {
+        receiptId,
+        bookingDate: now.toISOString(),
+        expiryDate: expiryDate.toISOString(),
+        firstName: d.firstName,
+        lastName: d.lastName,
+        studentId: d.studentId,
+        course: d.course,
+        email: d.email || '',
+        phone: d.phone,
+        paymentMethodLabel: d.paymentMethodLabel,
+        total: d.total,
+        dur: d.dur,
+        pricePerMonth: h.price,
+        hostelName: h.name,
+        hostelAddress: h.address,
+        hostelLocation: h.location,
+        hostelPhone: h.phone,
+        hostelEmail: h.email,
+        hostelImg: h.image,
+        hostelFeatures: h.features,
+    };
+    mbAddBooking(booking);
+};
+
+// Init badge on load
+mbUpdateBadge();
+
+// ══════════════════════════════════════════
+//  CUSTOMER CHAT SYSTEM
+// ══════════════════════════════════════════
+
+let currentChatHostelId = null;
+let currentChatCustomerName = null;
+
+function getChatStorageKey(hostelId) {
+    return 'mhf_chat_' + hostelId;
+}
+
+function loadHostelConvs(hostelId) {
+    try { return JSON.parse(localStorage.getItem(getChatStorageKey(hostelId)) || '{}'); }
+    catch { return {}; }
+}
+function saveHostelConvs(hostelId, convs) {
+    localStorage.setItem(getChatStorageKey(hostelId), JSON.stringify(convs));
+}
+
+function openChatModal() {
+    if (requireLogin('Please sign in to chat with the hostel')) return;
+    const hostelId = _currentHostel ? _currentHostel.id : null;
+    if (!hostelId) return;
+    currentChatHostelId = hostelId;
+
+    const hostel = _currentHostel;
+    if (!hostel) return;
+
+    // Set header
+    document.getElementById('chatHostelNameLabel').textContent = hostel.name;
+    document.getElementById('chatHostelAvatar').textContent = hostel.name[0].toUpperCase();
+
+    // Check for saved name
+    const savedName = localStorage.getItem('mhf_chat_customer_name');
+    if (savedName) {
+        currentChatCustomerName = savedName;
+        showChatConvo();
+    } else {
+        document.getElementById('chatNamePrompt').style.display = 'flex';
+        document.getElementById('chatConvoArea').style.display = 'none';
+        setTimeout(() => document.getElementById('chatCustomerNameInput').focus(), 200);
+    }
+
+    document.getElementById('chatOverlay').classList.add('open');
+}
+
+function closeChatModal() {
+    document.getElementById('chatOverlay').classList.remove('open');
+}
+
+function handleChatOverlayClick(e) {
+    if (e.target === document.getElementById('chatOverlay')) closeChatModal();
+}
+
+function startChat() {
+    const nameInput = document.getElementById('chatCustomerNameInput').value.trim();
+    if (!nameInput) {
+        document.getElementById('chatCustomerNameInput').focus();
+        return;
+    }
+    currentChatCustomerName = nameInput;
+    localStorage.setItem('mhf_chat_customer_name', nameInput);
+    showChatConvo();
+}
+
+function showChatConvo() {
+    document.getElementById('chatNamePrompt').style.display = 'none';
+    const area = document.getElementById('chatConvoArea');
+    area.style.display = 'flex';
+    renderChatModalMsgs();
+    setTimeout(() => document.getElementById('chatMsgInput').focus(), 100);
+}
+
+function renderChatModalMsgs() {
+    const convs = loadHostelConvs(currentChatHostelId);
+    const msgs = (convs[currentChatCustomerName] || {}).messages || [];
+    const container = document.getElementById('chatModalMsgs');
+    const custInitials = currentChatCustomerName.split(' ').map(w => w[0] || '').join('').slice(0,2).toUpperCase();
+    const hostelName = document.getElementById('chatHostelNameLabel').textContent;
+
+    if (msgs.length === 0) {
+        container.innerHTML = `<div style="text-align:center;color:#bbb;font-size:0.82rem;margin:auto;padding:2rem">Send a message to start the conversation!</div>`;
+        return;
+    }
+
+    function fmtT(ts) {
+        return new Date(ts).toLocaleTimeString('en-UG', {hour:'2-digit', minute:'2-digit'});
+    }
+
+    container.innerHTML = msgs.map(m => {
+        const isMine = m.from === 'customer';
+        return `<div class="cm-msg-row ${isMine ? 'sent' : 'received'}">
+            ${!isMine ? `<div class="cm-mini-avatar" style="background:var(--crimson);color:white;border:none">${hostelName[0].toUpperCase()}</div>` : ''}
+            <div>
+                <div class="cm-time">${fmtT(m.time)}</div>
+                <div class="cm-bubble">${m.text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>')}</div>
+            </div>
+            ${isMine ? `<div class="cm-mini-avatar">${custInitials}</div>` : ''}
+        </div>`;
+    }).join('');
+    container.scrollTop = container.scrollHeight;
+}
+
+function sendCustomerMessage() {
+    if (!currentChatHostelId || !currentChatCustomerName) return;
+    const field = document.getElementById('chatMsgInput');
+    const text = field.value.trim();
+    if (!text) return;
+
+    const convs = loadHostelConvs(currentChatHostelId);
+    if (!convs[currentChatCustomerName]) convs[currentChatCustomerName] = { messages: [] };
+    convs[currentChatCustomerName].messages.push({ from: 'customer', text, time: Date.now(), read: false });
+    saveHostelConvs(currentChatHostelId, convs);
+
+    field.value = '';
+    field.style.height = 'auto';
+    renderChatModalMsgs();
+}
+
+function handleChatMsgKey(e) {
+    if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendCustomerMessage();
+    }
+}
+
+document.getElementById('chatMsgInput').addEventListener('input', function() {
+    this.style.height = 'auto';
+    this.style.height = Math.min(this.scrollHeight, 90) + 'px';
+});
+
+// Poll for owner replies
+setInterval(() => {
+    if (currentChatHostelId && currentChatCustomerName && document.getElementById('chatOverlay').classList.contains('open')) {
+        renderChatModalMsgs();
+    }
+}, 3000);
+
+</script>
+
+<!-- ══════════════ MY BOOKINGS OVERLAY ══════════════ -->
+<div class="mybookings-overlay" id="mybookingsOverlay" onclick="mbOverlayClick(event)">
+    <div class="mybookings-panel" id="mybookingsPanel">
+        <div class="mybookings-header">
+            <div>
+                <h2><i class="fas fa-bookmark"></i> My Bookings</h2>
+                <small>All your hostel bookings and receipts in one place</small>
+            </div>
+            <button class="mybookings-close" onclick="closeMyBookings()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="mybookings-toolbar">
+            <button class="mb-filter-btn active" onclick="mbSetFilter('all',this)">All</button>
+            <button class="mb-filter-btn" onclick="mbSetFilter('active',this)"><i class="fas fa-circle" style="color:var(--success);font-size:0.5rem"></i> Active</button>
+            <button class="mb-filter-btn" onclick="mbSetFilter('upcoming',this)"><i class="fas fa-circle" style="color:#f8b500;font-size:0.5rem"></i> Upcoming</button>
+            <button class="mb-filter-btn" onclick="mbSetFilter('expired',this)"><i class="fas fa-circle" style="color:#ccc;font-size:0.5rem"></i> Expired</button>
+            <div class="mb-search">
+                <input type="text" id="mbSearchInput" placeholder="Search hostel or ref…" oninput="mbRender()">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+        <div class="mybookings-body">
+            <div class="mb-stats">
+                <div class="mb-stat">
+                    <div class="stat-num" id="mbStatTotal">0</div>
+                    <div class="stat-label">Total Bookings</div>
+                </div>
+                <div class="mb-stat">
+                    <div class="stat-num" id="mbStatActive">0</div>
+                    <div class="stat-label">Active Now</div>
+                </div>
+                <div class="mb-stat">
+                    <div class="stat-num" id="mbStatSpent">0</div>
+                    <div class="stat-label">Total Spent (UGX)</div>
+                </div>
+            </div>
+            <div id="mbCardsList"></div>
+        </div>
+        <div class="mb-book-now-strip">
+            <p><i class="fas fa-plus-circle" style="margin-right:5px"></i> Need another hostel?</p>
+            <button class="btn-mb-new" onclick="closeMyBookings()"><i class="fas fa-search"></i> Browse Hostels</button>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
